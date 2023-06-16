@@ -1,5 +1,6 @@
 ## Superstore Analytical Dashboard
 The dashboard aims to provide quick insights and show where a business gets profit and where it loses.
+![Analytical dashboard](https://github.com/kazarmax/DataLearnHW/blob/main/Module_1/Images/Superstore_dashboard_Excel.jpg)
 
 ### Source file
 [Link to the source Excel file with Dashboard](https://github.com/kazarmax/DataLearnHW/blob/main/Module_1/Superstore_dashboard.xlsx)
@@ -23,9 +24,6 @@ The following blocks are used in the dashboard:
   - Profit by States
   - Sales and Profit by Product Category
   - Top 5 Profitable Customers by Segment
-
-### Dashboard appearance
-![Analytical dashboard](https://github.com/kazarmax/DataLearnHW/blob/main/Module_1/Images/Superstore_dashboard_Excel.jpg)
 
 ### Excel features used
 
