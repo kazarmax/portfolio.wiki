@@ -1,6 +1,6 @@
 ## Superstore Analytical Dashboard
 The dashboard aims to provide quick insights and show where a business gets profit and where it loses.
-![Analytical dashboard](https://github.com/kazarmax/DataLearnHW/blob/main/Module_1/Images/Superstore_dashboard_Excel.jpg)
+![Analytical dashboard](https://github.com/kazarmax/portfolio/blob/main/Images/Superstore_dashboard_Excel.jpg)
 
 ### Source file
 [Link to the source Excel file with Dashboard](https://github.com/kazarmax/DataLearnHW/blob/main/Module_1/Superstore_dashboard.xlsx)
@@ -53,19 +53,19 @@ Used to create a new field for calculating the unique number of orders in the da
 #### Pivot tables
 Used to calculate various metrics for KPIs and how they change year to year
 
-![Pivot tables](https://github.com/kazarmax/DataLearnHW/blob/main/Module_1/Images/pivot_tables.png)
+![Pivot tables](https://github.com/kazarmax/portfolio/blob/main/Images/pivot_tables.png)
 
 #### Calculated fields in Pivot tables
 Used to create new metrics such as *Sales per Customer* and *Profit per Order* based on existing data.
 
-![Calculated field](https://github.com/kazarmax/DataLearnHW/blob/main/Module_1/Images/calculated_field.png)
+![Calculated field](https://github.com/kazarmax/portfolio/blob/main/Images/calculated_field.png)
 
 #### Conditional formatting
 Used to color KPI metrics based on their trend, green for growing, and red for dropping.
 
-![Conditional formatting](https://github.com/kazarmax/DataLearnHW/blob/main/Module_1/Images/conditional_formatting.png)
+![Conditional formatting](https://github.com/kazarmax/portfolio/blob/main/Images/conditional_formatting.png)
 
 #### PivotTable options
 Unchecked the *Autofit column widths on update* option to optimize the performance of pivot tables used
 
-![Performance optimization](https://github.com/kazarmax/DataLearnHW/blob/main/Module_1/Images/performance_optimization.png)
+![Performance optimization](https://github.com/kazarmax/portfolio/blob/main/Images/performance_optimization.png)
