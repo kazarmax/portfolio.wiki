@@ -8,7 +8,7 @@ More precisely, it allows to get answers to the following questions:
 * Are discounted orders more or less profitable than non-discounted ones?
 * How much is the company profiting or losing based on discounted sales?
 
-![Dashboard](https://paste_link_here)
+![Dashboard](https://github.com/kazarmax/portfolio/blob/main/Images/Superstore_Discount_Policy_Efficiency_Dashboard.jpg)
 
 ### Dashboard Public URL
 [Link to the dashboard in Tableau Public](https://public.tableau.com/app/profile/kazarmax/viz/DiscountPolicyEfficiencyInvestigation/Dashboard)
