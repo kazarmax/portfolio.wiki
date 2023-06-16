@@ -1,5 +1,3 @@
-# PORTFOLIO
-
 ## Excel projects
 
 ## Tableau projects
