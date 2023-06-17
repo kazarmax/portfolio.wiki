@@ -41,3 +41,54 @@ The following blocks are used in the dashboard:
   - Customer discounted orders
   - Profit ratio by discount range
 
+
+## Airline Customer Satisfaction Dashboard
+Customer Satisfaction Analysis in the Airline Industry based on the passengers' survey results.
+The following dataset from Kaggle was used for the project - https://www.kaggle.com/datasets/teejmahal20/airline-passenger-satisfaction
+
+### Project goal and business questions
+The project aims to analyze the airline passenger satisfaction dataset obtained from Kaggle to identify the factors influencing customer satisfaction and understand the characteristics of the most and least satisfied customer segments. The aim is to assist airline companies in enhancing their services and improving customer experiences by uncovering valuable insights.
+
+The main questions to answer:
+* Which customer segments are the MOST satisfied and what are the primary factors behind their satisfaction?
+* Which customer segments are the LEAST satisfied and what are the primary factors behind their dissatisfaction?
+
+![Dashboard](https://github.com/kazarmax/portfolio/blob/main/Images/Airline_Customer_Satisfaction_Dashboard.jpg)
+
+### Dashboard Public URL
+[Link to the dashboard in Tableau Public](https://public.tableau.com/app/profile/kazarmax/viz/customer_satisfaction_16859818862340/AirlineCustomerSatisfaction)
+
+### Key takeaways and recommendations
+According to the results of the analysis, conducted with the dashboard, the main insights and answers to the key questions of the project are:
+* 43% - customer satisfaction rate (45,025 out of 103,904 customers)
+* The satisfied are older on average (49 years vs 38 years)
+* The satisfied fly further on average (1,887 km vs 790 km)
+* The most satisfied customer segments are Business class passengers with business travel types (72% satisfied)
+* The least satisfied are Eco class, Personal travel type (90% dissatisfied)
+* Gender, Departure Delay, and Arrival Delay do not noticeably affect the passenger satisfaction
+
+Services to improve for the satisfied:
+* Inflight wifi service
+* Ease of Online booking
+* Gate location
+* Food, and drink 
+
+Services to improve for the dissatisfied:
+All except Inflight service, and Baggage handling
+
+Recommendations
+Plan and conduct qualitative research to get the reasoning of why Eco class and Personal travel type passengers are so dissatisfied (90% rate)
+Consider improving the services listed above
+
+### Dashboard structure
+The following blocks are used in the dashboard:
++ Key metrics
+  - Satisfaction rate
+  - Total passengers
+  - Average age
+  - Average flight distance
++ Charts
+  - Gender, Customer type, Type of travel, and Class pie charts
+  - Flight distance histogram
+  - Age histogram
+  - Passenger satisfaction by services
