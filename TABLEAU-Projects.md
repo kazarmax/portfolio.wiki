@@ -44,6 +44,7 @@ The following blocks are used in the dashboard:
 
 ## Airline Customer Satisfaction Dashboard
 Customer Satisfaction Analysis in the Airline Industry based on the passengers' survey results.
+
 The following dataset from Kaggle was used for the project - https://www.kaggle.com/datasets/teejmahal20/airline-passenger-satisfaction
 
 ### Project goal and business questions
