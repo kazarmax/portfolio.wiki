@@ -13,7 +13,7 @@ More precisely, it allows to get answers to the following questions:
 ### Dashboard Public URL
 [Link to the dashboard in Tableau Public](https://public.tableau.com/app/profile/kazarmax/viz/DiscountPolicyEfficiencyInvestigation/Dashboard)
 
-### Received Insights and Main Conclusions 
+### Received insights and main conclusions 
 According to the results of the analysis, conducted with the dashboard, the following insights and conclusions were made:
  - Overall, the current discount policy in the company is NOT effective as it leads to the loss of profit.
  - There is a strong negative correlation between the discount level and the company's profit. 
