@@ -77,8 +77,8 @@ Services to improve for the satisfied:
 Services to improve for the dissatisfied:
 All except Inflight service, and Baggage handling
 
-Recommendations
-Plan and conduct qualitative research to get the reasoning of why Eco class and Personal travel type passengers are so dissatisfied (90% rate)
+Recommendations:
+* Plan and conduct qualitative research to get the reasoning of why Eco class and Personal travel type passengers are so dissatisfied (90% rate)
 Consider improving the services listed above
 
 ### Dashboard structure
