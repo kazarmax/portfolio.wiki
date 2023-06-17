@@ -1,7 +1,7 @@
 ## Discount Policy Efficiency Investigation Dashboard
+The Superstore dataset was used in the project.
 
-_The Superstore dataset was used in the project._
-
+### Project goal and business questions
 The main goal of the dashboard is to get an understanding of whether the current discount policy in the company is effective or not.
 More precisely, it allows to get answers to the following questions:
 * Is there a relationship between discounted sales and profit?
