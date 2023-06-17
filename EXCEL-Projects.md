@@ -3,7 +3,7 @@ The dashboard aims to provide quick insights and show where a business gets prof
 ![Analytical dashboard](https://github.com/kazarmax/portfolio/blob/main/Images/Superstore_dashboard_Excel.jpg)
 
 ### Source file
-[Link to the source Excel file with Dashboard](https://github.com/kazarmax/DataLearnHW/blob/main/Module_1/Superstore_dashboard.xlsx)
+[Link to the source Excel file with Dashboard](https://github.com/kazarmax/portfolio/blob/main/Documents/Superstore_dashboard.xlsx)
 
 ### Dashboard structure
 The following blocks are used in the dashboard:
