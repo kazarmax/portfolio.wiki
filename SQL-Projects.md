@@ -1,5 +1,5 @@
-## Calculating business KPIs and Metrics
-The project aims to calculate business metrics that showcase how effectively the business is functioning and provide an understanding of where the business gets profit and where it loses using SQL.
+## Calculating business metrics
+The project aims to calculate KPIs and other business metrics that showcase how effectively the business is functioning and provide an understanding of where the business gets profit and where it loses using SQL.
 
 _Data from the Superstore dataset were used in this project._
 
