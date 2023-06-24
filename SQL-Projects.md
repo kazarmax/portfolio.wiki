@@ -14,7 +14,7 @@ CREATE SCHEMA datalearn;
 
 #### 1.1 Creating the orders table
 
-> File with full script [creating_orders_table.sql](https://github.com/kazarmax/portfolio/creating_orders_table.sql)
+> File with full script [creating_orders_table.sql](https://github.com/kazarmax/portfolio/blob/main/SQL/creating_orders_table.sql)
 
 ``` sql
 -- Creating table "orders"
@@ -54,7 +54,7 @@ INSERT INTO datalearn.orders(row_id,order_id,order_date,ship_date,ship_mode,cust
 
 #### 1.2 Creating the people table
 
-> File with script [creating_people_table.sql](https://github.com/kazarmax/portfolio/creating_people_table.sql)
+> File with script [creating_people_table.sql](https://github.com/kazarmax/portfolio/blob/main/SQL/creating_people_table.sql)
 
 ``` sql
 -- Creating the "people" table
@@ -73,7 +73,7 @@ INSERT INTO datalearn.people(person,region) VALUES ('Cassandra Brandow','South')
 
 #### 1.3 Creating the returns table
 
-> File with full script [creating_people_table.sql](https://github.com/kazarmax/portfolio/creating_people_table.sql)
+> File with full script [creating_returns_table.sql](https://github.com/kazarmax/portfolio/blob/main/SQL/creating_returns_table.sql)
 
 ``` sql
 -- Creating the "returns" table
@@ -91,7 +91,7 @@ INSERT INTO datalearn.returns(returned,order_id) VALUES (TRUE,'CA-2016-100762');
 ### 2. Calculating KPIs and business metrics
 The following are the SQL scripts used to calculate KPIs and different business metrics based on the data in the created tables.
 
-> File with script [calculating_metrics.sql](https://github.com/kazarmax/portfolio/calculating_metrics.sql)
+> File with script [calculating_metrics.sql](https://github.com/kazarmax/portfolio/blob/main/SQL/calculating_metrics.sql)
 
 #### 2.1 KPIs overview
 
