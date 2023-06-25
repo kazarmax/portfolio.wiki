@@ -167,6 +167,7 @@ LEFT JOIN metrics AS prev
 ORDER BY 
 	cur.YEAR,
 	cur.MONTH;
+```
 
 #### 2.3 Sales and profit dynamics by month
 
