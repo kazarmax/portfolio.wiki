@@ -107,13 +107,13 @@ The process of data modeling involves the systematic design and creation of a co
 Below I created conceptual, logical and physical models using [SqlDBM](https://sqldbm.com/)
 
 ##### Conceptual data model
-![Conceptual_data_model](https://github.com/kazarmax/portfolio/blob/main/images/conceptual_data_model.png "Conceptual data model")
+![Conceptual_data_model](https://github.com/kazarmax/portfolio/blob/main/Images/conceptual_data_model.png "Conceptual data model")
 
 ##### Logical data model
-![Logical_data_model](https://github.com/kazarmax/portfolio/blob/main/images/logical_data_model.png "Logical data model")
+![Logical_data_model](https://github.com/kazarmax/portfolio/blob/main/Images/logical_data_model.png "Logical data model")
 
 ##### Physical data model
-![Physical_data_model](https://github.com/kazarmax/portfolio/blob/main/images/physical_data_model.png "Physical data model")
+![Physical_data_model](https://github.com/kazarmax/portfolio/blob/main/Images/physical_data_model.png "Physical data model")
 
 #### Reorganizing data to conform data model
 Write SQL scripts to create and fill new tables based on the physical data model diagram.
