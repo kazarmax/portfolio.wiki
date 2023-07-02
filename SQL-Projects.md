@@ -3,6 +3,8 @@
 ### Project goal
 The project has the goal to transform and organize raw data from the Superstore dataset to conform to a dimensional data model using PostgreSQL.
 
+_All SQL scripts used in this project are stored [here](https://github.com/kazarmax/portfolio/tree/main/SQL)._
+
 _Data from the Superstore dataset were used in this project._
 
 ### About dimensional modeling
@@ -105,6 +107,19 @@ INSERT INTO stg.returns(returned,order_id) VALUES (TRUE,'CA-2016-102652');
 The process of data modeling involves the systematic design and creation of a conceptual, logical, and physical representation of data structures, relationships, and rules within a given domain. It serves as a blueprint for organizing and structuring data in a way that supports efficient data management, analysis, and retrieval.
 
 Below I created conceptual, logical and physical models using [SqlDBM](https://sqldbm.com/)
+
+According to the description of dimensional modeling [above](https://github.com/kazarmax/portfolio/wiki/SQL-Projects#about-dimensional-modeling), 
+in this project:
+* the fact table will be the 'sales' table 
+* the dimension tables will be:
+  * products 
+  * customers
+  * shipping
+  * returns
+  * calendar
+  * geo
+  * regions
+  * region_managers
 
 ##### Conceptual data model
 ![Conceptual_data_model](https://github.com/kazarmax/portfolio/blob/main/Images/conceptual_data_model.png "Conceptual data model")
@@ -407,7 +422,7 @@ SELECT * FROM dw.returns;
 ```
 
 #### Calculating business metrics
-Based on the data in the newly created tables, I write SQL scripts to calculate KPIs and other business metrics that showcase how effectively the business is functioning and provide an understanding of where the business gets profit and where it loses.
+Based on data in the newly created tables, I wrote SQL scripts to calculate KPIs and other business metrics that showcase how effectively the business is functioning and provide an understanding of where the business gets profit and where it loses.
 
 > File with script [calculating_metrics_on_dw.sql](https://github.com/kazarmax/portfolio/blob/main/SQL/calculating_metrics_on_dw.sql)
 
