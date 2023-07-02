@@ -13,9 +13,9 @@ In dimensional modeling, data is organized into two main types of tables: fact t
 
 The project comprises the following phases:
 1. Create a staging area in the database and store the raw data in it as is. 
-2. Create Conceptual, Logical and Physical data model diagrams
+2. Create Conceptual, Logical and Physical data model diagrams.
 3. Write SQL scripts to create and fill new tables based on the physical data model diagram.
-4. Write SQL scripts to calculate business metrics using the newly created tables
+4. Write SQL scripts to calculate business metrics using the newly created tables.
 
 #### Creating staging area
 The staging area acts as a landing zone where all raw data is initially stored, then transformed, and validated before being integrated into the final storage or reporting structure.
