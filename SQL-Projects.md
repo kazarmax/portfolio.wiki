@@ -131,7 +131,7 @@ in this project:
 ![Physical_data_model](https://github.com/kazarmax/portfolio/blob/main/Images/physical_data_model.png "Physical data model")
 
 #### Reorganizing data to conform data model
-Write SQL scripts to create and fill new tables based on the physical data model diagram.
+I wrote SQL scripts to create and fill new tables based on the physical data model diagram.
 
 > File with script [from_stg_to_dw.sql](https://github.com/kazarmax/portfolio/blob/main/SQL/from_stg_to_dw.sql)
 
