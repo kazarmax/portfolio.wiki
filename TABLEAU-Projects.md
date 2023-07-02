@@ -1,16 +1,17 @@
 ## Superstore KPI Dashboard
 
-Data for the dashboard were created in [this project](https://github.com/kazarmax/portfolio/wiki/SQL-Projects#data-modeling) and stored in PostgreSQL database deployed on Amazon RDS.
-
-![PostgreSQL_source](https://github.com/kazarmax/portfolio/blob/main/Images/postgresql_source.jpg)
-
 ### Project goal
 The dashboard aims to showcase essential business KPIs and provide quick insights into where a business gets profit and where it loses.
 
 ![Dashboard](https://github.com/kazarmax/portfolio/blob/main/Images/Superstore_dashboard_Tableau.jpg)
 
-### Dashboard Public URL
+### Dashboard public URL
 [Link to the dashboard in Tableau Public](https://public.tableau.com/app/profile/kazarmax/viz/SuperstoreProfit_16873254879460/Dashboard)
+
+### Data source
+Data for the dashboard were created in [this project](https://github.com/kazarmax/portfolio/wiki/SQL-Projects#data-modeling) and stored in PostgreSQL database deployed on Amazon RDS.
+
+![PostgreSQL_source](https://github.com/kazarmax/portfolio/blob/main/Images/postgresql_source.jpg)
 
 ### Dashboard structure
 The following blocks are used in the dashboard:
