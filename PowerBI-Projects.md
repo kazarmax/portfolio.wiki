@@ -1,7 +1,7 @@
 ## KPI Dashboard
 
 ### Project goal
-The dashboard aims to showcase essential business Key Performance Indicators (KPIs) and offer immediate insights into profit generation and areas of potential loss relative to sales performance.
+The dashboard aims to showcase essential business Key Performance Indicators (KPIs) and offer immediate insights into profit generation and areas of loss relative to sales performance.
 
 Furthermore, it leverages the drill-down approach, enabling comprehensive analysis that seamlessly transitions from overarching business metrics to granular customer orders.
 
