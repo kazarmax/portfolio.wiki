@@ -8,4 +8,4 @@
 * [Discount Policy Efficiency Investigation](https://github.com/kazarmax/portfolio/wiki/TABLEAU-Projects#discount-policy-efficiency-investigation-dashboard)
 * [Airline Customer Satisfaction Analysis](https://github.com/kazarmax/portfolio/wiki/TABLEAU-Projects#airline-customer-satisfaction-dashboard)
 ## [PowerBI](https://github.com/kazarmax/portfolio/wiki/POWERBI-Projects)
-* [KPI Dashboard](hhttps://github.com/kazarmax/portfolio/wiki/POWERBI-Projects#kpi-dashboard)
+* [KPI Dashboard](https://github.com/kazarmax/portfolio/wiki/POWERBI-Projects#kpi-dashboard)
