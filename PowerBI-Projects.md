@@ -10,7 +10,7 @@ Furthermore, it leverages the drill-down approach, enabling comprehensive analys
 ### Data source and data model
 Data for the dashboard were created in [this project](https://github.com/kazarmax/portfolio/wiki/SQL-Projects#data-modeling) and stored in PostgreSQL database.
 
-The underlying data is organized into the dimensional model, where the _sales_ table plays the role of the _fact table_, and the remaining tables represent _dimension tables_.
+The underlying data was organized into the dimensional model, where the _sales_ table plays the role of the _fact table_, and the remaining tables represent _dimension tables_.
 
 ![Data model](https://github.com/kazarmax/portfolio/blob/main/Images/data_model_powerbi.png)
 
