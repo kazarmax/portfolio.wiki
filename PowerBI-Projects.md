@@ -8,7 +8,7 @@ Furthermore, it leverages the drill-down approach, enabling comprehensive analys
 ![Dashboard](https://github.com/kazarmax/portfolio/blob/main/Images/powerbi_dashboard_1.png)
 
 ### Data source and data model
-Data for the dashboard were created in [this project](https://github.com/kazarmax/portfolio/wiki/SQL-Projects#data-modeling) and stored in PostgreSQL.
+Data for the dashboard were created in [this project](https://github.com/kazarmax/portfolio/wiki/SQL-Projects#data-modeling) and stored in PostgreSQL database.
 The underlying data is organized into the dimensional model, where the 'sales' table plays the role of the fact table, and the remaining tables represent dimension tables.
 
 ![Data model](https://github.com/kazarmax/portfolio/blob/main/Images/data_model_powerbi.png)
