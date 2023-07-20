@@ -20,3 +20,31 @@ WHERE
   )
 ```
 
+#### Histogram of Tweets _(DataLemur)_
+Assume you're given a table Twitter tweet data, write a query to obtain a histogram of tweets posted per user in 2022. Output the tweet count per user as the bucket and the number of Twitter users who fall into that bucket.
+In other words, group the users by the number of tweets they posted in 2022 and count the number of users in each group.
+``` sql
+WITH tweets_num_by_user AS 
+(SELECT 
+  user_id,
+  COUNT(tweet_id) AS tweet_count
+FROM 
+  tweets
+WHERE
+  tweet_date BETWEEN '01/01/2022' AND '12/31/2022'
+GROUP BY
+  user_id)
+
+SELECT
+  tweet_count AS tweet_bucket,
+  COUNT(user_id) AS users_num
+FROM 
+  tweets_num_by_user
+GROUP BY
+  tweet_count
+ORDER BY
+  tweet_count
+```
+
+
+
