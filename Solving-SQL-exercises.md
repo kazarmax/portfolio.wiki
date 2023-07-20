@@ -3,7 +3,7 @@ Solve SQL exercises from popular online sources, such as DataLemur and HackerRan
 
 _All SQL scripts used in this project are stored [here](TO INSERT LINK)._
 
-#### DataLemur. Page With No Likes
+#### Page With No Likes _(DataLemur)_
 Assume you're given two tables containing data about Facebook Pages and their respective likes (as in "Like a Facebook Page").
 Write a query to return the IDs of the Facebook pages that have zero likes. The output should be sorted in ascending order based on the page IDs.
 
