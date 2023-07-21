@@ -5,205 +5,201 @@ I chose these platforms since they provide real-life questions and challenges fr
 
 ## Exercises
 
-#### Page With No Likes _(DataLemur)_
-Assume you're given two tables containing data about Facebook Pages and their respective likes (as in "Like a Facebook Page").
-Write a query to return the IDs of the Facebook pages that have zero likes. The output should be sorted in ascending order based on the page IDs.
-
+#### Active User Retention _(DataLemur)_
+Assume you're given a table containing information on Facebook user actions. Write a query to obtain number of monthly active users (MAUs) in July 2022, including the month in numerical format "1, 2, 3".
+Hint:
+An active user is defined as a user who has performed actions such as 'sign-in', 'like', or 'comment' in both the current month and the previous month.
 ``` sql
 SELECT
-  page_id
+  EXTRACT(MONTH FROM curr_month.event_date) AS month,
+  COUNT(DISTINCT curr_month.user_id)
 FROM 
-  pages 
+  user_actions AS curr_month
 WHERE
-  NOT EXISTS (
-    SELECT page_id 
-    FROM page_likes
-    WHERE pages.page_id = page_likes.page_id
-  )
-```
-
-#### Histogram of Tweets _(DataLemur)_
-Assume you're given a table Twitter tweet data, write a query to obtain a histogram of tweets posted per user in 2022. Output the tweet count per user as the bucket and the number of Twitter users who fall into that bucket.
-In other words, group the users by the number of tweets they posted in 2022 and count the number of users in each group.
-``` sql
-WITH tweets_num_by_user AS 
-(SELECT 
-  user_id,
-  COUNT(tweet_id) AS tweet_count
-FROM 
-  tweets
-WHERE
-  tweet_date BETWEEN '01/01/2022' AND '12/31/2022'
+  EXISTS (
+        SELECT
+            1
+        FROM
+            user_actions AS prev_month
+        WHERE
+            prev_month.user_id = curr_month.user_id
+        AND EXTRACT(MONTH FROM prev_month.event_date) = EXTRACT(MONTH FROM curr_month.event_date - interval '1 month')
+    )
+  AND EXTRACT(MONTH FROM curr_month.event_date) = 7
+  AND EXTRACT(YEAR FROM curr_month.event_date) = 2022
 GROUP BY
-  user_id)
-
-SELECT
-  tweet_count AS tweet_bucket,
-  COUNT(user_id) AS users_num
-FROM 
-  tweets_num_by_user
-GROUP BY
-  tweet_count
-ORDER BY
-  tweet_count
+  EXTRACT(MONTH FROM curr_month.event_date)
 ```
 
-#### Laptop vs. Mobile Viewership _(DataLemur)_
-Assume you're given the table on user viewership categorised by device type where the three types are laptop, tablet, and phone.
-Write a query that calculates the total viewership for laptops and mobile devices where mobile is defined as the sum of tablet and phone viewership. Output the total viewership for laptops as *laptop_reviews* and the total viewership for mobile devices as *mobile_views*.
+#### Y-on-Y Growth Rate _(DataLemur)_
+Assume you're given a table containing information about Wayfair user transactions for different products. Write a query to calculate the [year-on-year growth rate](https://www.fundera.com/blog/year-over-year-growth) for the total spend of each product, grouping the results by product ID.
+The output should include the year in ascending order, product ID, current year's spend, previous year's spend and year-on-year growth percentage, rounded to 2 decimal places.
 ``` sql
-SELECT 
-  SUM(CASE WHEN device_type = 'laptop' THEN 1 ELSE 0 END) AS laptop_views,
-  SUM(CASE WHEN device_type IN('phone', 'tablet') THEN 1 ELSE 0 END) AS mobile_views
-FROM 
-  viewership 
-```
-
-#### Data Science Skills _(DataLemur)_
-Given a table of candidates and their skills, you're tasked with finding the candidates best suited for an open Data Science job. You want to find candidates who are proficient in Python, Tableau, and PostgreSQL.
-Write a query to list the candidates who possess all of the required skills for the job. Sort the output by candidate ID in ascending order.
-``` sql
-SELECT 
-  candidate_id
-FROM 
-  candidates
-WHERE
-  skill IN ('Python', 'Tableau', 'PostgreSQL')
-GROUP BY
-  candidate_id
-HAVING
-  COUNT(skill) = 3
-```
-
-#### Average Post Hiatus (Part 1) _(DataLemur)_
-Given a table of Facebook posts, for each user who posted at least twice in 2021, write a query to find the number of days between each user’s first post of the year and last post of the year in the year 2021. Output the user and number of the days between each user's first and last post.
-``` sql
-SELECT 
-  user_id,
-  DATE_PART('day', MAX(post_date) - MIN(post_date)) AS days_between
-FROM 
-  posts
-WHERE
-  DATE_PART('year', post_date::DATE) = 2021
-GROUP BY
-  user_id
-HAVING
-  COUNT(post_id) > 1
-```
-
-#### Teams Power Users _(DataLemur)_
-Write a query to identify the top 2 Power Users who sent the highest number of messages on Microsoft Teams in August 2022. Display the IDs of these 2 users along with the total number of messages they sent. Output the results in descending order based on the count of the messages.
-``` sql
-SELECT 
-  sender_id,
-  COUNT(message_id) AS message_count
-FROM 
-  messages
-WHERE
-  sent_date BETWEEN '08/01/2022' AND '08/31/2022'
-GROUP BY
-  sender_id
-ORDER BY
-  message_count DESC
-LIMIT 2
-```
-
-#### Duplicate Job Listings _(DataLemur)_
-Assume you're given a table containing job postings from various companies on the LinkedIn platform. Write a query to retrieve the count of companies that have posted duplicate job listings.
-Definition:
-Duplicate job listings are defined as two job listings within the same company that share identical titles and descriptions.
-``` sql
-SELECT
-  COUNT(*) AS duplicate_companies
-FROM
-  (SELECT
-    company_id,
-    title,
-    description,
-    COUNT(job_id)
+WITH product_sales AS (
+  SELECT 
+    date_part('year', transaction_date) AS year,
+    product_id,
+    SUM(spend) AS curr_year_spend
   FROM 
-    job_listings
+    user_transactions
   GROUP BY
-    1,2,3
-  HAVING
-    COUNT(job_id) > 1) t
-```
+    date_part('year', transaction_date),
+    product_id
+),
+product_sales_yoy AS (
+  SELECT
+    year,
+    product_id,
+    curr_year_spend,
+    LAG(curr_year_spend) OVER (
+      PARTITION BY product_id 
+      ORDER BY year) AS prev_year_spend
+  FROM
+    product_sales
+)
 
-#### Average Review Ratings _(DataLemur)_
-Given the reviews table, write a query to retrieve the average star rating for each product, grouped by month. The output should display the month as a numerical value, product ID, and average star rating rounded to two decimal places. Sort the output first by month and then by product ID.
-``` sql
 SELECT
-  DATE_PART('month', submit_date) AS mth,
-  product_id AS product,
-  ROUND(AVG(stars), 2) AS avg_stars
-FROM 
-  reviews
-GROUP BY
-  DATE_PART('month', submit_date), 
-  product_id
-ORDER BY
-  mth, product
-```
-
-#### App Click-through Rate (CTR) _(DataLemur)_
-Assume you have an events table on Facebook app analytics. Write a query to calculate the click-through rate (CTR) for the app in 2022 and round the results to 2 decimal places.
-``` sql
-SELECT
-  app_id,
-  ROUND(100.0 * SUM(CASE WHEN event_type = 'click' THEN 1 ELSE 0 END)
-  / SUM(CASE WHEN event_type = 'impression' THEN 1 ELSE 0 END), 2) AS ctr
-FROM 
-  events
-WHERE
-  EXTRACT(YEAR FROM timestamp) = 2022
-GROUP BY
-  app_id
-```
-
-#### Second Day Confirmation _(DataLemur)_
-Assume you're given tables with information about TikTok user sign-ups and confirmations through email and text. New users on TikTok sign up using their email addresses, and upon sign-up, each user receives a text message confirmation to activate their account.
-Write a query to display the user IDs of those who did not confirm their sign-up on the first day, but confirmed on the second day.
-Definition: action_date refers to the date when users activated their accounts and confirmed their sign-up through text messages.
-``` sql
-SELECT
-  DISTINCT user_id
-FROM 
-  emails 
-JOIN texts USING(email_id)
-WHERE
-  signup_action = 'Confirmed'
-  AND
-  action_date = signup_date + INTERVAL '1 day'
-```
-
-#### Patient Support Analysis _(DataLemur)_
-UnitedHealth has a program called Advocate4Me, which allows members to call an advocate and receive support for their health care needs – whether that's behavioural, clinical, well-being, health care financing, benefits, claims or pharmacy help.
-Write a query to find how many UHG members made 3 or more calls. _case_id_ column uniquely identifies each call made.
-``` sql
-SELECT
-  COUNT(policy_holder_id) AS member_count
+  year,
+  product_id,
+  curr_year_spend,
+  prev_year_spend,
+  ROUND(100.00 * (curr_year_spend - prev_year_spend) / prev_year_spend, 2) AS yoy_rate
 FROM
+  product_sales_yoy
+```
+
+#### Median Google Search Frequency _(DataLemur)_
+Google's marketing team is making a Superbowl commercial and needs a simple statistic to put on their TV ad: the median number of searches a person made last year.
+
+However, at Google scale, querying the 2 trillion searches is too costly. Luckily, you have access to the summary table which tells you the number of searches made last year and how many Google users fall into that bucket.
+
+Write a query to report the median of searches made by a user. Round the median to one decimal point.
+``` sql
+SELECT 
+  PERCENTILE_CONT(0.5) WITHIN GROUP(ORDER BY searches) AS median
+FROM 
   (SELECT 
-    policy_holder_id,
-    COUNT(case_id)
-  FROM callers
-  GROUP BY policy_holder_id
-  HAVING COUNT(case_id) >= 3) AS call_records
+   searches,
+   generate_series(1, num_users) AS index
+   FROM search_frequency) user_searches
 ```
 
-#### Patient Support Analysis (Part 2) _(DataLemur)_
-UnitedHealth Group has a program called Advocate4Me, which allows members to call an advocate and receive support for their health care needs – whether that's behavioural, clinical, well-being, health care financing, benefits, claims or pharmacy help.
-Calls to the Advocate4Me call centre are categorised, but sometimes they can't fit neatly into a category. These uncategorised calls are labelled “n/a”, or are just empty (when a support agent enters nothing into the category field).
-Write a query to find the percentage of calls that cannot be categorised. Round your answer to 1 decimal place.
+#### Advertiser Status _(DataLemur)_
+You're provided with two tables: the advertiser table contains information about advertisers and their respective payment status, and the daily_pay table contains the current payment information for advertisers, and it only includes advertisers who have made payments.
+
+Write a query to update the payment status of Facebook advertisers based on the information in the daily_pay table. The output should include the user ID and their current payment status, sorted by the user id.
 ``` sql
 SELECT
-  ROUND (100.0 *
-    COUNT(CASE WHEN (call_category IS NULL OR call_category = 'n/a') THEN case_id END) 
-    /
-    COUNT(case_id)
-  , 1) AS call_percentage
+  user_id,
+  CASE
+    WHEN paid IS NULL THEN 'CHURN'
+    WHEN status = 'CHURN' AND paid IS NOT NULL THEN 'RESURRECT'
+    WHEN status IS NULL AND paid IS NOT NULL THEN 'NEW'
+    ELSE 'EXISTING'
+  END AS new_status
+FROM 
+  advertiser FULL OUTER JOIN daily_pay USING(user_id)
+ORDER BY 
+  user_id
+```
+
+#### 3-Topping Pizzas _(DataLemur)_
+You’re a consultant for a major pizza chain that will be running a promotion where all 3-topping pizzas will be sold for a fixed price, and are trying to understand the costs involved.
+
+Given a list of pizza toppings, consider all the possible 3-topping pizzas, and print out the total cost of those 3 toppings. Sort the results with the highest total cost on the top followed by pizza toppings in ascending order.
+
+Break ties by listing the ingredients in alphabetical order, starting from the first ingredient, followed by the second and third.
+``` sql
+SELECT
+  CONCAT(p1.topping_name, ',', p2.topping_name, ',', p3.topping_name) AS pizza,
+  p1.ingredient_cost + p2.ingredient_cost + p3.ingredient_cost AS total_cost
 FROM
-  callers
+  pizza_toppings AS p1,
+  pizza_toppings AS p2,
+  pizza_toppings AS p3
+WHERE
+  p1.topping_name < p2.topping_name
+  AND p2.topping_name < p3.topping_name
+ORDER BY
+  total_cost DESC,
+  pizza ASC
+```
+
+#### Patient Support Analysis (Part 3) _(DataLemur)_
+UnitedHealth Group has a program called Advocate4Me, which allows members to call an advocate and receive support for their health care needs – whether that's behavioural, clinical, well-being, health care financing, benefits, claims or pharmacy help.
+
+Write a query to get the patients who made a call within 7 days of their previous call. If a patient called more than twice in a span of 7 days, count them as once.
+``` sql
+WITH call_history AS (
+  SELECT
+    policy_holder_id,
+    call_received,
+    EXTRACT(EPOCH FROM
+    call_received - LAG(call_received) OVER( 
+      PARTITION BY policy_holder_id
+      ORDER BY call_received) 
+    )/(60*60*24)  AS day_difference
+  FROM callers
+)
+SELECT
+  COUNT(DISTINCT policy_holder_id)
+FROM call_history
+WHERE day_difference <= 7
+```
+
+#### Patient Support Analysis (Part 4) _(DataLemur)_
+UnitedHealth Group offers the Advocate4Me program, providing members with access to advocates who offer assistance and support for their healthcare needs, such as behavioural, clinical, well-being, health care financing, benefits, claims, and pharmacy-related inquiries.
+
+To analyze the performance of the program, write a query to determine the month-over-month growth rate specifically for long-calls. A long-call is defined as any call lasting more than 5 minutes (300 seconds).
+
+Output the year, month in numerical format and chronological order, along with the growth percentage rounded to 1 decimal place.
+``` sql
+WITH calls_count AS (
+  SELECT 
+    EXTRACT(YEAR FROM call_received) AS yr,
+    EXTRACT(MONTH FROM call_received) AS mth,
+    COUNT(case_id) AS cur_mth_calls,
+    LAG(COUNT(case_id)) OVER(
+      PARTITION BY EXTRACT(YEAR FROM call_received)
+      ORDER BY EXTRACT(MONTH FROM call_received)
+      ) AS prev_mth_calls
+  FROM callers
+  WHERE call_duration_secs > 300
+  GROUP BY
+    EXTRACT(YEAR FROM call_received),
+    EXTRACT(MONTH FROM call_received)
+)
+SELECT
+  yr,
+  mth,
+  ROUND(100.0 * 
+  (cur_mth_calls - prev_mth_calls)/prev_mth_calls, 1) AS growth_pct
+FROM calls_count
+```
+
+#### Repeated Payments _(DataLemur)_
+Sometimes, payment transactions are repeated by accident; it could be due to user error, API failure or a retry error that causes a credit card to be charged twice.
+
+Using the transactions table, identify any payments made at the same merchant with the same credit card for the same amount within 10 minutes of each other. Count such repeated payments.
+
+Assumptions:
+
+The first transaction of such payments should not be counted as a repeated payment. This means, if there are two transactions performed by a merchant with the same credit card and for the same amount within 10 minutes, there will only be 1 repeated payment.
+``` sql
+WITH trans_duplicates AS (
+  SELECT
+    merchant_id,
+    EXTRACT(EPOCH FROM
+    transaction_timestamp - LAG(transaction_timestamp) OVER(
+      PARTITION BY merchant_id, credit_card_id, amount
+      ORDER BY transaction_timestamp)
+    ) / 60 AS minutes_diff
+  FROM transactions
+)
+SELECT
+  COUNT(merchant_id) AS payment_count
+FROM trans_duplicates
+WHERE minutes_diff <= 10
 ```
 
 #### User's Third Transaction _(DataLemur)_
@@ -454,3 +450,203 @@ FROM
     JOIN phone_info AS receiver ON calls.receiver_id = receiver.caller_id
 ```
 
+#### Page With No Likes _(DataLemur)_
+Assume you're given two tables containing data about Facebook Pages and their respective likes (as in "Like a Facebook Page").
+Write a query to return the IDs of the Facebook pages that have zero likes. The output should be sorted in ascending order based on the page IDs.
+
+``` sql
+SELECT
+  page_id
+FROM 
+  pages 
+WHERE
+  NOT EXISTS (
+    SELECT page_id 
+    FROM page_likes
+    WHERE pages.page_id = page_likes.page_id
+  )
+```
+
+#### Histogram of Tweets _(DataLemur)_
+Assume you're given a table Twitter tweet data, write a query to obtain a histogram of tweets posted per user in 2022. Output the tweet count per user as the bucket and the number of Twitter users who fall into that bucket.
+In other words, group the users by the number of tweets they posted in 2022 and count the number of users in each group.
+``` sql
+WITH tweets_num_by_user AS 
+(SELECT 
+  user_id,
+  COUNT(tweet_id) AS tweet_count
+FROM 
+  tweets
+WHERE
+  tweet_date BETWEEN '01/01/2022' AND '12/31/2022'
+GROUP BY
+  user_id)
+
+SELECT
+  tweet_count AS tweet_bucket,
+  COUNT(user_id) AS users_num
+FROM 
+  tweets_num_by_user
+GROUP BY
+  tweet_count
+ORDER BY
+  tweet_count
+```
+
+#### Laptop vs. Mobile Viewership _(DataLemur)_
+Assume you're given the table on user viewership categorised by device type where the three types are laptop, tablet, and phone.
+Write a query that calculates the total viewership for laptops and mobile devices where mobile is defined as the sum of tablet and phone viewership. Output the total viewership for laptops as *laptop_reviews* and the total viewership for mobile devices as *mobile_views*.
+``` sql
+SELECT 
+  SUM(CASE WHEN device_type = 'laptop' THEN 1 ELSE 0 END) AS laptop_views,
+  SUM(CASE WHEN device_type IN('phone', 'tablet') THEN 1 ELSE 0 END) AS mobile_views
+FROM 
+  viewership 
+```
+
+#### Data Science Skills _(DataLemur)_
+Given a table of candidates and their skills, you're tasked with finding the candidates best suited for an open Data Science job. You want to find candidates who are proficient in Python, Tableau, and PostgreSQL.
+Write a query to list the candidates who possess all of the required skills for the job. Sort the output by candidate ID in ascending order.
+``` sql
+SELECT 
+  candidate_id
+FROM 
+  candidates
+WHERE
+  skill IN ('Python', 'Tableau', 'PostgreSQL')
+GROUP BY
+  candidate_id
+HAVING
+  COUNT(skill) = 3
+```
+
+#### Average Post Hiatus (Part 1) _(DataLemur)_
+Given a table of Facebook posts, for each user who posted at least twice in 2021, write a query to find the number of days between each user’s first post of the year and last post of the year in the year 2021. Output the user and number of the days between each user's first and last post.
+``` sql
+SELECT 
+  user_id,
+  DATE_PART('day', MAX(post_date) - MIN(post_date)) AS days_between
+FROM 
+  posts
+WHERE
+  DATE_PART('year', post_date::DATE) = 2021
+GROUP BY
+  user_id
+HAVING
+  COUNT(post_id) > 1
+```
+
+#### Teams Power Users _(DataLemur)_
+Write a query to identify the top 2 Power Users who sent the highest number of messages on Microsoft Teams in August 2022. Display the IDs of these 2 users along with the total number of messages they sent. Output the results in descending order based on the count of the messages.
+``` sql
+SELECT 
+  sender_id,
+  COUNT(message_id) AS message_count
+FROM 
+  messages
+WHERE
+  sent_date BETWEEN '08/01/2022' AND '08/31/2022'
+GROUP BY
+  sender_id
+ORDER BY
+  message_count DESC
+LIMIT 2
+```
+
+#### Duplicate Job Listings _(DataLemur)_
+Assume you're given a table containing job postings from various companies on the LinkedIn platform. Write a query to retrieve the count of companies that have posted duplicate job listings.
+Definition:
+Duplicate job listings are defined as two job listings within the same company that share identical titles and descriptions.
+``` sql
+SELECT
+  COUNT(*) AS duplicate_companies
+FROM
+  (SELECT
+    company_id,
+    title,
+    description,
+    COUNT(job_id)
+  FROM 
+    job_listings
+  GROUP BY
+    1,2,3
+  HAVING
+    COUNT(job_id) > 1) t
+```
+
+#### Average Review Ratings _(DataLemur)_
+Given the reviews table, write a query to retrieve the average star rating for each product, grouped by month. The output should display the month as a numerical value, product ID, and average star rating rounded to two decimal places. Sort the output first by month and then by product ID.
+``` sql
+SELECT
+  DATE_PART('month', submit_date) AS mth,
+  product_id AS product,
+  ROUND(AVG(stars), 2) AS avg_stars
+FROM 
+  reviews
+GROUP BY
+  DATE_PART('month', submit_date), 
+  product_id
+ORDER BY
+  mth, product
+```
+
+#### App Click-through Rate (CTR) _(DataLemur)_
+Assume you have an events table on Facebook app analytics. Write a query to calculate the click-through rate (CTR) for the app in 2022 and round the results to 2 decimal places.
+``` sql
+SELECT
+  app_id,
+  ROUND(100.0 * SUM(CASE WHEN event_type = 'click' THEN 1 ELSE 0 END)
+  / SUM(CASE WHEN event_type = 'impression' THEN 1 ELSE 0 END), 2) AS ctr
+FROM 
+  events
+WHERE
+  EXTRACT(YEAR FROM timestamp) = 2022
+GROUP BY
+  app_id
+```
+
+#### Second Day Confirmation _(DataLemur)_
+Assume you're given tables with information about TikTok user sign-ups and confirmations through email and text. New users on TikTok sign up using their email addresses, and upon sign-up, each user receives a text message confirmation to activate their account.
+Write a query to display the user IDs of those who did not confirm their sign-up on the first day, but confirmed on the second day.
+Definition: action_date refers to the date when users activated their accounts and confirmed their sign-up through text messages.
+``` sql
+SELECT
+  DISTINCT user_id
+FROM 
+  emails 
+JOIN texts USING(email_id)
+WHERE
+  signup_action = 'Confirmed'
+  AND
+  action_date = signup_date + INTERVAL '1 day'
+```
+
+#### Patient Support Analysis _(DataLemur)_
+UnitedHealth has a program called Advocate4Me, which allows members to call an advocate and receive support for their health care needs – whether that's behavioural, clinical, well-being, health care financing, benefits, claims or pharmacy help.
+Write a query to find how many UHG members made 3 or more calls. _case_id_ column uniquely identifies each call made.
+``` sql
+SELECT
+  COUNT(policy_holder_id) AS member_count
+FROM
+  (SELECT 
+    policy_holder_id,
+    COUNT(case_id)
+  FROM callers
+  GROUP BY policy_holder_id
+  HAVING COUNT(case_id) >= 3) AS call_records
+```
+
+#### Patient Support Analysis (Part 2) _(DataLemur)_
+UnitedHealth Group has a program called Advocate4Me, which allows members to call an advocate and receive support for their health care needs – whether that's behavioural, clinical, well-being, health care financing, benefits, claims or pharmacy help.
+Calls to the Advocate4Me call centre are categorised, but sometimes they can't fit neatly into a category. These uncategorised calls are labelled “n/a”, or are just empty (when a support agent enters nothing into the category field).
+Write a query to find the percentage of calls that cannot be categorised. Round your answer to 1 decimal place.
+``` sql
+SELECT
+  ROUND (100.0 *
+    COUNT(CASE WHEN (call_category IS NULL OR call_category = 'n/a') THEN case_id END) 
+    /
+    COUNT(case_id)
+  , 1) AS call_percentage
+FROM
+  callers
+```
