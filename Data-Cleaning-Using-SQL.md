@@ -1,7 +1,7 @@
 ## Project goal
 In this portfolio project, I use SQL to **clean** the Nashville Housing Data dataset that contains home value data in Nashville, the capital city of the U.S. state of Tennessee.
 
-### About data cleaning
+#### About data cleaning
 **Data cleaning**, also known as **data cleansing**, is a critical step in the data preparation process. It involves identifying and correcting errors, inconsistencies, and inaccuracies in the data to ensure that it is accurate, reliable, and ready for analysis. 
 
 Data cleaning typically involves the following tasks:
