@@ -1,4 +1,4 @@
-## Data Modeling
+## Dimensional Data Modeling (Data Warehousing)
 
 ### Project goal
 The project has the goal to transform and organize raw data from the Superstore dataset to conform to a dimensional data model using PostgreSQL.
@@ -8,8 +8,8 @@ _All SQL scripts used in this project are stored [here](https://github.com/kazar
 _Data from the Superstore dataset were used in this project._
 
 ### About dimensional modeling
-Dimensional modeling is a data structure technique developed by Ralph Kimball and is optimized for data storage in a data warehouse. The main goal of dimensional modeling is to provide a structure that facilitates faster retrieval and analysis of data.
-In dimensional modeling, data is organized into two main types of tables: fact tables and dimension tables, as you mentioned.
+Dimensional modeling is a data structure technique developed by Ralph Kimball. It is optimized for data storage in a data warehouse. The main goal of dimensional modeling is to provide a structure that facilitates faster retrieval and analysis of data in business intelligence and reporting systems.
+In dimensional modeling, data is organized into two main types of tables: fact tables and dimension tables. 
 
 ### Project phases
 
