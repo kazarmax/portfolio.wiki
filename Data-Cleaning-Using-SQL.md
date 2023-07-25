@@ -17,7 +17,7 @@ Data cleaning typically involves the following tasks:
 The `SaleDate` field was automatically imported as of the `DATETIME` data type, which resulted in empty values in the time part for all records.
 
 Example: `"2013-04-09 00:00:00.000"`.
-So, I'll change the data type to DATE.
+So, I change the data type to DATE:
 
 ``` sql
 ALTER TABLE [dbo].[NashvilleHousing]
@@ -34,7 +34,8 @@ SELECT * FROM [dbo].[NashvilleHousing] WHERE [PropertyAddress] IS NULL
 ```
 It's important to investigate if there is a way to somehow fill in missing data instead of just deleting it.
 After a thorough investigation of the dataset, it became clear that the `ParcelID` field has no `NULL` values. Moreover, it is connected with the PropertyAddress field 1-to-1, which means that rows with the same `ParcelID` have the same `PropertyAddress`.
-Let's check if it's possible to populate `PropertyAddress` missing data by looking up records with the same `ParcelID`
+
+Let's check if it's possible to populate `PropertyAddress` missing data by looking up records with the same `ParcelID`:
 
 ``` sql
 SELECT 
@@ -119,7 +120,7 @@ SET PropertySplitCity = PARSENAME(REPLACE(PropertyAddress, ',', '.'), 1);
 Currently, the `SoldAsVacant` field contains the following distinct values: `'N'`, `'No'`, `'Y'`, `'Yes'`. It's inconsistent data, as we have different representations for the same concept (`'Yes'` and `'Y'` both representing the affirmative response).
 <img width="118" alt="image" src="https://github.com/kazarmax/portfolio/assets/3416261/a4ee3217-4097-4279-97f6-5a612552e738">
 
-Let's fix it by standardizing these attributes so that we have only `'Yes'` and `'No'` values in the column.
+Let's fix it by standardizing these attributes so that we have only `'Yes'` and `'No'` values in the column:
 
 ``` sql
 UPDATE dbo.NashvilleHousing
@@ -134,7 +135,7 @@ SET SoldAsVacant =
 #### Removing Duplicates
 First, choose columns that define what makes a row a duplicate. It will be `ParcelID`, `PropertyAddress`, `SalePrice`, `SaleDate` and `LegalReference`.
 
-Next, check if there are duplicates in the dataset based on the selected columns.
+Next, check if there are duplicates in the dataset based on the selected columns:
 
 ``` sql
 WITH find_duplicates_cte AS (
@@ -159,7 +160,8 @@ WHERE row_num > 1;
 ```
 There are 104 duplicate rows.
 
-Let's remove them.
+Let's remove them:
+
 ``` sql
 WITH find_duplicates_cte AS (
 SELECT 
@@ -186,7 +188,7 @@ Now all duplicates are removed.
 #### Deleting unused columns
 Since I broke out the address fields, `PropertyAddress` and `OwnerAddress`, into separate columns, there is no need for them anymore.
 Besides, it seems that the `TaxDistrict` field won't be useful too.
-So, let's delete these three columns.
+So, let's delete these three columns:
 
 ``` sql
 ALTER TABLE dbo.NashvilleHousing
