@@ -99,6 +99,7 @@ SET OwnerSplitCity = PARSENAME(REPLACE(OwnerAddress, ',', '.'), 2);
 UPDATE [dbo].[NashvilleHousing]
 SET OwnerSplitState = PARSENAME(REPLACE(OwnerAddress, ',', '.'), 1);
 ```
+This is how split fields look now:
 <img width="257" alt="image" src="https://github.com/kazarmax/portfolio/assets/3416261/de6d8127-7da6-434a-87e4-20e9b102b113">
 
 
