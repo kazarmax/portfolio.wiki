@@ -9,8 +9,11 @@ Data cleaning typically involves the following tasks:
 * _Removing Duplicates_: Identifying and removing duplicate records or entries from the dataset to avoid redundant information.
 * _Standardizing Data_: Ensuring consistent data formats, units, and representations across the dataset.
 * _Data Transformation_: Modifying original data to bring it into a suitable format for analysis, visualization, or other data processing tasks.
+* _Dealing with Inconsistencies_: Resolving inconsistencies in the data, such as contradictory information or conflicting data entries.
 
-#### Standardizing Data. Correcting data formats.
+## Cleaning Data
+
+### Standardizing Data. Correcting data formats.
 The SaleDate field was automatically imported as of the DATETIME data type, which resulted in empty values in the time part for all records.
 Example: "2013-04-09 00:00:00.000".
 So, I'll change the data type to DATE.
@@ -20,7 +23,7 @@ ALTER TABLE [dbo].[NashvilleHousing]
 ALTER COLUMN SaleDate DATE;
 ```
 
-#### Handling Missing Values
+### Handling Missing Values
 Checking if table columns have missing (NULL) values
 ``` sql
 SELECT * FROM [dbo].[NashvilleHousing] WHERE [PropertyAddress] IS NULL
@@ -51,10 +54,7 @@ WHERE nh1.PropertyAddress IS NULL AND nh2.PropertyAddress IS NOT NULL
 ```
 That worked. Now, there are now NULL values in the PropertyAddress column
 
-#### Data Transformation
-Involves modifying the original data to bring it into a suitable format for analysis, visualization, or other data processing tasks.
-
-##### Breaking out Address
+### Data Transformation. Breaking out Address fields.
 The OwnerAddress column has values like "8132  BONNAFAIR DR, HERMITAGE, TN" that include Address, City and State.
 Let's break it out into individual columns - Address, City, and State.
 
@@ -90,8 +90,8 @@ SET OwnerSplitCity = PARSENAME(REPLACE(OwnerAddress, ',', '.'), 2);
 UPDATE [dbo].[NashvilleHousing]
 SET OwnerSplitState = PARSENAME(REPLACE(OwnerAddress, ',', '.'), 1);
 ```
+There is another Address field PropertyAddress. Let's split it to individual columns: Address and City.
 
-Splitting another address column PropertyAddress to individual columns: Address and City
 Creating new columns: Address, City, and State
 
 ``` sql
@@ -108,7 +108,7 @@ UPDATE [dbo].[NashvilleHousing]
 SET PropertySplitCity = PARSENAME(REPLACE(PropertyAddress, ',', '.'), 1);
 ```
 
-##### Fixing data inconsistency
+### Fixing data inconsistency
 Currently, the "SoldAsVacant" field contains the following distinct values: "N", "No", "Y", "Yes". It's inconsistent data, as we have different representations for the same concept (e.g., "Yes" and "Y" both representing the affirmative response).
 <img width="118" alt="image" src="https://github.com/kazarmax/portfolio/assets/3416261/a4ee3217-4097-4279-97f6-5a612552e738">
 
@@ -123,7 +123,7 @@ SET SoldAsVacant =
     END;
 ```
 
-#### Removing Duplicates
+### Removing Duplicates
 First, choose columns that define what makes a row a duplicate. It will be: ParcelID, PropertyAddress, SalePrice, SaleDate and LegalReference.
 
 Next, check if there duplicates in the dataset based on the selected columns.
@@ -174,7 +174,7 @@ WHERE row_num > 1;
 ```
 Now duplicates removed.
 
-#### Deleting unused columns
+### Deleting unused columns
 Since I broke out the address fields, PropertyAddress and OwnerAddress, into separate columns, there is no need in them anymore.
 Besides, it seems that the TaxDistrict field won't be useful.
 So, let's delete these three columns.
