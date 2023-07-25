@@ -99,6 +99,8 @@ SET OwnerSplitCity = PARSENAME(REPLACE(OwnerAddress, ',', '.'), 2);
 UPDATE [dbo].[NashvilleHousing]
 SET OwnerSplitState = PARSENAME(REPLACE(OwnerAddress, ',', '.'), 1);
 ```
+<img width="257" alt="image" src="https://github.com/kazarmax/portfolio/assets/3416261/de6d8127-7da6-434a-87e4-20e9b102b113">
+
 
 There is another Address field `PropertyAddress` in the dataset that holds address and city information inside. Let's split it into two individual columns: `PropertySplitAddress` and `PropertySplitCity`:
 
