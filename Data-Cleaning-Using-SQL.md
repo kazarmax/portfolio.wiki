@@ -134,6 +134,9 @@ SET SoldAsVacant =
         ELSE SoldAsVacant
     END;
 ```
+Now, the column values are consistent and look as follows: 
+<img width="118" alt="image" src="https://github.com/kazarmax/portfolio/assets/3416261/277d800e-cbe6-46b5-ae8b-e587937c313c">
+
 
 #### Removing Duplicates
 First, choose columns that define what makes a row a duplicate. It will be `ParcelID`, `PropertyAddress`, `SalePrice`, `SaleDate` and `LegalReference`.
