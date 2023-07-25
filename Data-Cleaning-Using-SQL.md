@@ -5,10 +5,10 @@ In this portfolio project, I use SQL to clean the Nashville Housing Data dataset
 **Data cleaning**, also known as **data cleansing**, is a critical step in the data preparation process. It involves identifying and correcting errors, inconsistencies, and inaccuracies in the data to ensure that it is accurate, reliable, and ready for analysis. 
 
 Data cleaning typically involves the following tasks:
-* Handling Missing Values: Identifying and dealing with missing data points.
-* Removing Duplicates: Identifying and removing duplicate records or entries from the dataset to avoid redundant information.
-* Standardizing Data: Ensuring consistent data formats, units, and representations across the dataset.
-* Data Transformation: Modifying original data to bring it into a suitable format for analysis, visualization, or other data processing tasks.
+* _Handling Missing Values_: Identifying and dealing with missing data points.
+* _Removing Duplicates_: Identifying and removing duplicate records or entries from the dataset to avoid redundant information.
+* _Standardizing Data_: Ensuring consistent data formats, units, and representations across the dataset.
+* _Data Transformation_: Modifying original data to bring it into a suitable format for analysis, visualization, or other data processing tasks.
 
 #### Standardizing Data. Correcting data formats.
 The SaleDate field was automatically imported as of the DATETIME data type, which resulted in empty values in the time part for all records.
