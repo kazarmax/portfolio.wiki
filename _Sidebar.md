@@ -1,7 +1,7 @@
 # Portfolio Projects
 ## [SQL](https://github.com/kazarmax/portfolio/wiki/SQL-Projects)
 * [Data Cleaning Using SQL](https://github.com/kazarmax/portfolio/wiki/Data-Cleaning-Using-SQL)
-* [Data Modeling](https://github.com/kazarmax/portfolio/wiki/SQL-Projects#data-modeling)
+* [Dimensional Data Modeling (Data Warehousing)](https://github.com/kazarmax/portfolio/wiki/SQL-Projects#data-modeling)
 * [Solving SQL Exercises](https://github.com/kazarmax/portfolio/wiki/Solving-SQL-exercises)
 ## [Excel](https://github.com/kazarmax/portfolio/wiki/EXCEL-Projects)
 * [Superstore Profit Analysis](https://github.com/kazarmax/portfolio/wiki/EXCEL-Projects#superstore-analytical-dashboard)
