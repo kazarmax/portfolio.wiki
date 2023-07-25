@@ -5,6 +5,8 @@ The project has the goal to transform and organize raw data from the Superstore 
 
 **Analytical solution architecture**
 
+The data warehouse will be a part of the following analytical solution.
+
 ![image](https://github.com/kazarmax/portfolio/assets/3416261/3276414b-b5b7-461a-9e27-6cf0211e5a53)
 
 _All SQL scripts used in this project are stored [here](https://github.com/kazarmax/portfolio/tree/main/SQL)._
