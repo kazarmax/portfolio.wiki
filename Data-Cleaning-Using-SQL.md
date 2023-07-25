@@ -26,12 +26,13 @@ ALTER COLUMN SaleDate DATE;
 That's it. Now the field entry looks as needed, `"2013-04-09"`
 
 #### Handling Missing Values
-Checking if table columns have missing (`NULL`) values
+First check if table has columns with missing (`NULL`) values. 
+The check revealed that there are 29 rows with `NULL` value in the `PropertyAddress` column.
+
 ``` sql
 SELECT * FROM [dbo].[NashvilleHousing] WHERE [PropertyAddress] IS NULL
 ```
-The check revealed 29 rows with `NULL` value in this column.
-
+It's important to investigate if there is a way to somehow fill in missing data instead of just deleting it.
 After a thorough investigation of the dataset, it became clear that the `ParcelID` field has no `NULL` values. Moreover, it is connected with the PropertyAddress field 1-to-1, which means that rows with the same `ParcelID` have the same `PropertyAddress`.
 Let's check if it's possible to populate `PropertyAddress` missing data by looking up records with the same `ParcelID`
 
@@ -46,7 +47,7 @@ WHERE
 ```
 <img width="408" alt="image" src="https://github.com/kazarmax/portfolio/assets/3416261/8c1eb116-f035-40d7-9b18-854308cc0ade">
 
-Yes, it's possible. So, update our missing PropertyAddress values
+Yes, it's possible. So, update the missing `PropertyAddress` values:
 
 ``` sql
 UPDATE nh1
@@ -56,14 +57,15 @@ FROM
 JOIN [dbo].[NashvilleHousing] nh2 ON nh1.ParcelID = nh2.ParcelID 
 WHERE nh1.PropertyAddress IS NULL AND nh2.PropertyAddress IS NOT NULL
 ```
-That worked. Now, there are now `NULL` values in the `PropertyAddress` column
+That worked. Now, there are now `NULL` values in the `PropertyAddress` column.
+
 
 #### Data Transformation. Breaking out Address fields into separate columns.
 
 The `OwnerAddress` column has values like `"8132  BONNAFAIR DR, HERMITAGE, TN"` that include Address, City and State.
-Let's break it out into individual columns - Address, City, and State.
+Let's break it out into individual columns with address, city, and state.
 
-Extracting necessary parts from the address.
+Extracting necessary parts from the address:
 ``` sql
 SELECT 
     OwnerAddress AS full_address,
@@ -72,7 +74,8 @@ SELECT
     PARSENAME(REPLACE(OwnerAddress, ',', '.'), 1) AS State
 FROM [dbo].[NashvilleHousing];
 ```
-Creating new columns: `OwnerSplitAddress`, `OwnerSplitCity`, and `OwnerSplitState`
+Creating new columns: `OwnerSplitAddress`, `OwnerSplitCity`, and `OwnerSplitState`:
+
 ``` sql
 ALTER TABLE [dbo].[NashvilleHousing]
 ADD OwnerSplitAddress NVARCHAR(255);
@@ -84,7 +87,7 @@ ALTER TABLE [dbo].[NashvilleHousing]
 ADD OwnerSplitState NVARCHAR(255);
 ```
 
-Filling in new columns `OwnerSplitAddress`, `OwnerSplitCity`, and `OwnerSplitState`
+Filling in new columns `OwnerSplitAddress`, `OwnerSplitCity`, and `OwnerSplitState`:
 ``` sql
 UPDATE [dbo].[NashvilleHousing]
 SET OwnerSplitAddress = PARSENAME(REPLACE(OwnerAddress, ',', '.'), 3);
@@ -96,7 +99,7 @@ UPDATE [dbo].[NashvilleHousing]
 SET OwnerSplitState = PARSENAME(REPLACE(OwnerAddress, ',', '.'), 1);
 ```
 
-There is another Address field `PropertyAddress` in the dataset that holds address and city information inside. Let's split it into two individual columns: `PropertySplitAddress` and `PropertySplitCity`.
+There is another Address field `PropertyAddress` in the dataset that holds address and city information inside. Let's split it into two individual columns: `PropertySplitAddress` and `PropertySplitCity`:
 
 ``` sql
 ALTER TABLE [dbo].[NashvilleHousing]
