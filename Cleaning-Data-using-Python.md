@@ -14,4 +14,4 @@ It typically involves such operations as:
 ### Project Goal
 In this portfolio project, I'll showcase my data cleansing skills by cleaning the `"Customer Call List.xlsx"` dataset using the Pandas library.
 
-Project is made in ([the Jupyter Notebook file](https://github.com/kazarmax/portfolio/blob/main/Python/Cleaning%20Data%20using%20Python.ipynb)).
+Project is made in [the Jupyter Notebook file](https://github.com/kazarmax/portfolio/blob/main/Python/Cleaning%20Data%20using%20Python.ipynb).
