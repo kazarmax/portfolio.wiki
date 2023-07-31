@@ -3,6 +3,8 @@
 * [Data Cleaning Using SQL](https://github.com/kazarmax/portfolio/wiki/Data-Cleaning-Using-SQL)
 * [Dimensional Data Modeling (Data Warehousing)](https://github.com/kazarmax/portfolio/wiki/SQL-Projects#data-modeling)
 * [Solving SQL Exercises](https://github.com/kazarmax/portfolio/wiki/Solving-SQL-exercises)
+## [Python](https://github.com/kazarmax/portfolio/wiki/PYTHON-Projects)
+* [Cleaning Data using Python](https://github.com/kazarmax/portfolio/wiki/Cleaning-Data-using-Python)
 ## [Tableau](https://github.com/kazarmax/portfolio/wiki/TABLEAU-Projects)
 * [KPI Dashboard](https://github.com/kazarmax/portfolio/wiki/TABLEAU-Projects#superstore-kpi-dashboard)
 * [Discount Policy Efficiency Investigation](https://github.com/kazarmax/portfolio/wiki/TABLEAU-Projects#discount-policy-efficiency-investigation-dashboard)
