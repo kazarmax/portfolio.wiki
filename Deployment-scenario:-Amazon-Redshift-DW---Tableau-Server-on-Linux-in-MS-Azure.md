@@ -456,10 +456,50 @@ Add two inbound port rules to be able to connect to VM using SSH (port 22) and H
 
 <img width="609" alt="image" src="https://github.com/kazarmax/portfolio/assets/3416261/76d52db9-0e71-4586-90d7-cf6c04fc1748">
 
+Write down VM's public IP address, user name, and user password, as they will be required to connect to VM via SSH.
 
 ### 6. Downloading, installing, configuring and running Tableau Server Lunux
 
+#### Connecting to linux VM via SSH
 
+Having Windows laptop, I use Putty to connect to linux hosts
+
+<img width="338" alt="image" src="https://github.com/kazarmax/portfolio/assets/3416261/bcf90fa0-df8b-440e-b082-0146bb22b0a6">
+
+Specify VM's public IP address, choose SSH connection type, and port 22. Press Open, enter VM's user name and user password to connect.
+
+
+#### Downloading and installing Tableau Server Linux
+
+Updates the local package database 
+```
+sudo apt-get update
+```
+
+Upgrade the installed packages to their latest available versions 
+```
+sudo apt-get upgrade
+```
+
+Install the package `gdebi-core`. It is used to to install .deb packages and their dependencies. The -y option automatically answers "Yes" to any prompts during the installation, so it won't ask for confirmation before installing `gdebi-core`.
+```
+sudo apt-get -y install gdebi-core
+```
+
+Download Tableau Server .deb installation package
+```
+wget https://downloads.tableau.com/esdalt/2022.1.15/tableau-server-2022-1-15_amd64.deb
+```
+
+Install the downloaded Tableau Server package
+```
+sudo gdebi -n tableau-server-2022-1-15_amd64.deb
+```
+
+Initialize Tableau Server's Tableau Services Manager (TSM) component and accept the End User License Agreement (EULA).
+```
+sudo /opt/tableau/tableau_server/packages/scripts.20221.23.0615.1427/initialize-tsm --accepteula
+```
 
 
 ### 7. Connecting Tableau Server to Amazon Redshift DW
