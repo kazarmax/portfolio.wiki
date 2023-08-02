@@ -1,0 +1,480 @@
+## Project goal
+
+Build a data warehouse using Amazon Redshift, employ dimensional data modeling to organize data from the Superstore dataset, and populate the data warehouse. Deploy Tableau Server on a Linux VM in Azure, connecting it to the data warehouse for data analysis and visualization. 
+
+**Analytical solution architecture**
+
+<img width="705" alt="image" src="https://github.com/kazarmax/portfolio/assets/3416261/f6cafdf2-8606-413f-be32-3a6b63141c6c">
+
+## Project phases
+
+The project comprises the following phases:
+1. Create datawarehouse using Amazon Redshift.
+2. Populate the datawarehouse with the raw data from Superstore dataset.
+3. Create dimensional data model diagram.
+4. Organize and transform the raw data in the datawarehouse to conform the dimensional data model.
+5. Create Linux based virtual machine in Microsoft Azure to host Tableau Server.
+6. Download, install, configure and run Tableau Server Lunux.
+7. Connect Tableau Server to Amazon Redshift DW.
+8. Publish KPI dashboard created in Tableau Desktop to Tableau Server
+9. Install Tableau Server tabcmd command-line utility on Amazon Redshift host.
+10. Execute commands with tabcmd to remotely perform administration tasks with Tableau Server.
+
+### 1. Creating datawarehouse using Amazon Redshift
+
+Using AWS Management Console (https://aws.amazon.com/), navigate to the the Amazon Redshift service and use "Create Cluster" button to create cluster.
+
+<img width="618" alt="image" src="https://github.com/kazarmax/portfolio/assets/3416261/6d5d0321-12d6-4e6a-a065-3d1a2f85c602">
+
+Make it publicly accessible. Then configure VPC security group settings (inbound rules) to restrict access to the cluster and specify which specific instances and devices can connect to it.
+
+On the General information page for the created cluster, copy the connection details: endpoint url, port number and database name.
+
+### 2. Populating the datawarehouse with the raw data from Superstore dataset
+
+I will use staging area in DW to store raw data from the Superstore dataset as is.
+The staging area acts as a landing zone where all raw data is initially stored, then transformed, and validated before being integrated into the final storage or reporting structure.
+
+In order to logically group tables in the staging area, I create a schema for them.
+
+##### Creating schema
+``` sql
+CREATE SCHEMA stg;
+```
+
+##### Creating and filling 'orders' table
+> File with full script [creating_orders_table.sql](https://github.com/kazarmax/portfolio/blob/main/SQL/creating_orders_table.sql)
+
+``` sql
+-- Creating table "orders"
+DROP TABLE IF EXISTS stg.orders;
+CREATE TABLE stg.orders(
+   row_id        INTEGER  NOT NULL PRIMARY KEY 
+  ,order_id      VARCHAR(14) NOT NULL
+  ,order_date    DATE  NOT NULL
+  ,ship_date     DATE  NOT NULL
+  ,ship_mode     VARCHAR(14) NOT NULL
+  ,customer_id   VARCHAR(8) NOT NULL
+  ,customer_name VARCHAR(22) NOT NULL
+  ,segment       VARCHAR(11) NOT NULL
+  ,country       VARCHAR(13) NOT NULL
+  ,city          VARCHAR(17) NOT NULL
+  ,state         VARCHAR(20) NOT NULL
+  ,postal_code   VARCHAR(50) -- make it varchar, not integer, as some start with zero
+  ,region        VARCHAR(7) NOT NULL
+  ,product_id    VARCHAR(15) NOT NULL
+  ,category      VARCHAR(15) NOT NULL
+  ,subcategory   VARCHAR(11) NOT NULL
+  ,product_name  VARCHAR(127) NOT NULL
+  ,sales         NUMERIC(9,4) NOT NULL
+  ,quantity      INTEGER  NOT NULL
+  ,discount      NUMERIC(4,2) NOT NULL
+  ,profit        NUMERIC(21,16) NOT NULL
+);
+
+-- Inserting data into the table
+-- The whole script with all the rows is in the creating_orders_table.sql file
+INSERT INTO stg.orders(row_id,order_id,order_date,ship_date,ship_mode,customer_id,customer_name,segment,country,city,state,postal_code,region,product_id,category,subcategory,product_name,sales,quantity,discount,profit) VALUES (1,'CA-2018-152156','11/08/2018','11/11/2018','Second Class','CG-12520','Claire Gute','Consumer','United States','Henderson','Kentucky',42420,'South','FUR-BO-10001798','Furniture','Bookcases','Bush Somerset Collection Bookcase',261.96,2,0,41.9136);
+```
+
+##### Creating and filling 'people' table
+
+> File with script [creating_people_table.sql](https://github.com/kazarmax/portfolio/blob/main/SQL/creating_people_table.sql)
+
+``` sql
+-- Creating the "people" table
+DROP TABLE IF EXISTS stg.people;
+CREATE TABLE stg.people(
+   person VARCHAR(17) NOT NULL PRIMARY KEY
+  ,region VARCHAR(7) NOT NULL
+);
+
+-- Inserting data into the table
+INSERT INTO stg.people(person,region) VALUES ('Anna Andreadi','West');
+INSERT INTO stg.people(person,region) VALUES ('Chuck Magee','East');
+INSERT INTO stg.people(person,region) VALUES ('Kelly Williams','Central');
+INSERT INTO stg.people(person,region) VALUES ('Cassandra Brandow','South');
+```
+
+##### Creating and filling 'returns' table
+
+> File with full script [creating_returns_table.sql](https://github.com/kazarmax/portfolio/blob/main/SQL/creating_returns_table.sql)
+
+``` sql
+-- Creating the "returns" table
+DROP TABLE IF EXISTS stg.returns;
+CREATE TABLE stg.returns(
+   returned   Boolean NOT NULL
+  ,order_id   VARCHAR(14) NOT NULL
+);
+
+-- Inserting data into the table 
+-- The whole script with all the rows is in the creating_returns_table.sql file
+INSERT INTO stg.returns(returned,order_id) VALUES (TRUE,'CA-2016-100762');
+INSERT INTO stg.returns(returned,order_id) VALUES (TRUE,'CA-2016-100867');
+INSERT INTO stg.returns(returned,order_id) VALUES (TRUE,'CA-2016-102652');
+```
+
+### 3. Createing dimensional data model diagram
+
+The process of data modeling involves the systematic design and creation of a conceptual, logical, and physical representation of data structures, relationships, and rules within a given domain. It serves as a blueprint for organizing and structuring data in a way that supports efficient data management, analysis, and retrieval.
+
+Below I created conceptual, logical and physical models using [SqlDBM](https://sqldbm.com/)
+In this project:
+* the fact table will be the 'sales' table 
+* the dimension tables will be:
+  * products 
+  * customers
+  * shipping
+  * returns
+  * calendar
+  * geo
+  * regions
+  * region_managers
+
+##### Conceptual data model
+![Conceptual_data_model](https://github.com/kazarmax/portfolio/blob/main/Images/conceptual_data_model.png "Conceptual data model")
+
+##### Logical data model
+![Logical_data_model](https://github.com/kazarmax/portfolio/blob/main/Images/logical_data_model.png "Logical data model")
+
+##### Physical data model
+![Physical_data_model](https://github.com/kazarmax/portfolio/blob/main/Images/physical_data_model.png "Physical data model")
+
+
+### 4. Reorganizing and transforming raw data in the staging area to conform to the dimensional data model.
+
+> File with full transforming script [from_stg_to_dw.sql](https://github.com/kazarmax/portfolio/blob/main/SQL/from_stg_to_dw.sql)
+
+In order to logically group new tables, I create a schema for them.
+
+``` sql
+CREATE SCHEMA dw;
+```
+
+Creating and filling new tables
+``` sql
+-- 1 Creating table dw.customers
+DROP TABLE IF EXISTS dw.customers CASCADE;
+CREATE TABLE dw.customers
+(
+ id   		 INTEGER PRIMARY KEY,
+ customer_id VARCHAR(8) NOT NULL,
+ name 		 VARCHAR(22) NOT NULL
+);
+
+-- Deleting rows
+TRUNCATE TABLE dw.customers;
+
+-- 1 Generating id for customers and inserting rows from orders
+INSERT INTO dw.customers 
+SELECT
+	100 + ROW_NUMBER() OVER(),
+	customer_id,
+	customer_name 
+FROM 
+	(SELECT DISTINCT customer_id, customer_name FROM stg.orders) sub;
+
+-- Checking
+SELECT * FROM dw.customers;
+
+
+-- 2 Creating table dw.regions
+DROP TABLE IF EXISTS dw.regions CASCADE;
+CREATE TABLE dw.regions
+(
+ id  INTEGER PRIMARY KEY,
+ name VARCHAR(7) NOT NULL
+);
+
+-- Deleting rows
+TRUNCATE TABLE dw.regions;
+
+-- 2 Filling table dw.regions
+INSERT INTO dw.regions
+SELECT
+	110 + ROW_NUMBER() OVER(),
+	region
+FROM
+	(SELECT DISTINCT region FROM stg.orders) sub;
+
+-- Checking
+SELECT * FROM dw.regions;
+
+
+-- 3 Creating table dw.region_managers
+DROP TABLE IF EXISTS dw.region_managers CASCADE;
+CREATE TABLE dw.region_managers
+(
+ id        INTEGER PRIMARY KEY,
+ name      VARCHAR(17) NOT NULL,
+ region_id INTEGER NOT NULL,
+ CONSTRAINT fk_region FOREIGN KEY (region_id) REFERENCES dw.regions (id)
+);
+
+-- Deleting rows
+TRUNCATE TABLE dw.region_managers;
+
+-- 3 Filling table dw.region_managers
+INSERT INTO dw.region_managers
+SELECT 
+	1000 + ROW_NUMBER() over(),
+	p.person,
+	r.id
+FROM stg.people p
+JOIN dw.regions r ON p.region = r.name;
+
+-- Checking
+SELECT * FROM dw.region_managers;
+
+
+-- 4 Creating table dw.geo
+DROP TABLE IF EXISTS dw.geo CASCADE;
+CREATE TABLE dw.geo
+(
+ id          INTEGER PRIMARY KEY,
+ country     VARCHAR(13) NOT NULL,
+ city        VARCHAR(17) NOT NULL,
+ state       VARCHAR(20) NOT NULL,
+ region_id   INTEGER NOT NULL,
+ postal_code VARCHAR(20) NULL,
+ CONSTRAINT fk_region FOREIGN KEY (region_id) REFERENCES dw.regions (id)
+);
+
+-- Deleting rows
+TRUNCATE TABLE dw.geo;
+
+-- 4 Filling table dw.geo
+INSERT INTO dw.geo
+SELECT 
+	100 + ROW_NUMBER() OVER(), -- generate id starting FROM 100
+	country,
+	city,
+	state,
+	r.id,
+	postal_code
+FROM
+	(SELECT DISTINCT country, city, state, region, postal_code FROM stg.orders) AS o
+INNER JOIN dw.regions r ON o.region = r.name;
+
+-- Checking
+SELECT * FROM dw.geo;
+
+-- Data quality check
+SELECT DISTINCT country, city, state, region_id, postal_code FROM dw.geo
+WHERE country IS NULL OR city IS NULL OR region_id IS NULL OR postal_code IS NULL;
+
+-- City Burlington, Vermont doesn't have postal code. Fill the postal code for it
+UPDATE dw.geo 
+SET postal_code = '05401'
+WHERE city = 'Burlington' AND postal_code IS NULL;
+
+-- Update the same missing postal code in source file
+UPDATE stg.orders 
+SET postal_code = '05401'
+WHERE city = 'Burlington' AND postal_code IS NULL;
+
+
+-- 5 Creating table dw.calendar
+DROP TABLE IF EXISTS dw.calendar CASCADE;
+CREATE TABLE dw.calendar
+(
+ date_id	INTEGER PRIMARY KEY,
+ year       INTEGER NOT NULL,
+ quarter    INTEGER NOT NULL,
+ month      INTEGER NOT NULL,
+ week       INTEGER NOT NULL,
+ date		DATE    NOT NULL,
+ week_day	VARCHAR(20) NOT NULL
+);
+
+-- Deleting rows
+TRUNCATE TABLE dw.calendar;
+-- Inserting data
+INSERT INTO dw.calendar
+SELECT 
+    to_char(date, 'yyyymmdd')::int AS date_id,
+    EXTRACT(YEAR FROM date)::int AS YEAR,
+    EXTRACT(QUARTER FROM date)::int AS quarter,
+    EXTRACT(MONTH FROM date)::int AS MONTH,
+    to_char(date, 'WW')::int AS week,
+    date::DATE,
+    to_char(date, 'dy') AS week_day
+FROM (
+    SELECT DATEADD(day, num, DATE '2000-01-01') AS date
+    FROM (
+        SELECT ROW_NUMBER() OVER () - 1 AS num
+        FROM stl_scan
+        LIMIT 10958 -- Number of days between 2000-01-01 and 2030-01-01
+    ) AS nums
+) AS t;
+
+
+-- Checking
+SELECT * FROM dw.calendar;
+
+
+-- 6 Creating table dw.shipping
+DROP TABLE IF EXISTS dw.shipping CASCADE;
+CREATE TABLE dw.shipping
+(
+ id        INTEGER PRIMARY KEY,
+ ship_mode VARCHAR(14) NOT NULL
+);
+
+-- Deleting rows
+TRUNCATE TABLE dw.shipping;
+-- Inserting data
+INSERT INTO dw.shipping
+SELECT 
+	100 + ROW_NUMBER() OVER() AS id,
+	ship_mode
+FROM (SELECT DISTINCT ship_mode FROM stg.orders) t;
+
+-- Checking
+SELECT * FROM dw.shipping;
+
+
+-- 7 Creating table dw.products
+DROP TABLE IF EXISTS dw.products CASCADE;
+CREATE TABLE dw.products
+(
+ id          INTEGER PRIMARY KEY,
+ product_id	 VARCHAR(50) NOT NULL,
+ name        VARCHAR(127) NOT NULL,
+ category    VARCHAR(15) NOT NULL,
+ subcategory VARCHAR(11) NOT NULL,
+ segment     VARCHAR(11) NOT NULL
+);
+
+-- Deleting rows
+TRUNCATE TABLE dw.products;
+-- Inserting data
+INSERT INTO dw.products
+SELECT
+	100 + ROW_NUMBER() over() AS id,
+	product_id,
+	product_name,
+	category,
+	subcategory,
+	segment
+FROM (SELECT DISTINCT product_id, product_name, category, subcategory, segment FROM stg.orders) t;
+
+-- Checking
+SELECT * FROM dw.products;
+
+
+-- 8 Creating table dw.sales
+DROP TABLE IF EXISTS dw.sales CASCADE;
+CREATE TABLE dw.sales
+(
+ id          INTEGER PRIMARY KEY,
+ order_id    VARCHAR(25) NOT NULL,
+ order_date_id  INTEGER NOT NULL,
+ ship_date_id   INTEGER NOT NULL,
+ sales       NUMERIC(9,4) NOT NULL,
+ profit      NUMERIC(21,16) NOT NULL,
+ quantity    INTEGER NOT NULL,
+ discount    NUMERIC(4,2) NOT NULL,
+ product_id  INTEGER NOT NULL,
+ customer_id INTEGER NOT NULL,
+ ship_id     INTEGER NOT NULL,
+ geo_id      INTEGER NOT NULL,
+ CONSTRAINT fk_geo FOREIGN KEY (geo_id) REFERENCES dw.geo (id),
+ CONSTRAINT fk_customer FOREIGN KEY (customer_id) REFERENCES dw.customers (id),
+ CONSTRAINT fk_product FOREIGN KEY (product_id) REFERENCES dw.products (id),
+ CONSTRAINT fk_shipping FOREIGN KEY (ship_id) REFERENCES dw.shipping (id)
+);
+
+-- Deleting rows
+TRUNCATE TABLE dw.sales;
+-- Inserting data
+INSERT INTO dw.sales
+SELECT
+	100 + ROW_NUMBER() over() AS id,
+ 	order_id,
+ 	to_char(order_date, 'yyyymmdd')::int AS order_date_id,
+	to_char(ship_date, 'yyyymmdd')::int AS ship_date_id,
+ 	sales,
+ 	profit,
+ 	quantity,
+ 	discount,
+ 	product.id AS product_id,
+ 	customer.id AS customer_id,
+ 	shipping.id AS ship_id,
+ 	geo.id AS geo_id
+FROM stg.orders AS orders 
+INNER JOIN dw.products AS product ON 
+ 	orders.product_id = product.product_id
+ 	AND orders.product_name = product.name 
+ 	AND orders.category = product.category
+ 	AND orders.subcategory = product.subcategory
+ 	AND orders.segment = product.segment
+INNER JOIN dw.customers AS customer ON orders.customer_name = customer.name 
+INNER JOIN dw.shipping AS shipping ON orders.ship_mode = shipping.ship_mode 
+INNER JOIN dw.geo AS geo ON 
+ 	orders.country = geo.country 
+ 	AND orders.city = geo.city 
+ 	AND orders.state = geo.state 
+ 	AND orders.postal_code = geo.postal_code;
+
+-- Checking
+SELECT * FROM dw.sales;
+
+
+-- 9 Creating table dw.returns
+DROP TABLE IF EXISTS dw.returns CASCADE;
+CREATE TABLE dw.returns(
+  order_id   VARCHAR(14) PRIMARY KEY
+);
+
+-- Deleting rows
+TRUNCATE TABLE dw.returns;
+-- Inserting data
+INSERT INTO dw.returns
+SELECT DISTINCT order_id FROM stg.RETURNS;
+
+-- Checking
+SELECT * FROM dw.returns;
+```
+
+### 5. Creating Linux based virtual machine in Microsoft Azure to host Tableau Server
+
+#### Creating virtual machine
+
+Sign in to the Azure portal (https://portal.azure.com/), choose 'Virtual machines' service and click 'Create' button to create virtual machine.
+Assign public IP address to it to make it publicly accessible
+
+![image](https://github.com/kazarmax/portfolio/assets/3416261/e0ce4cd4-e6c1-4e09-90da-4f55d2840df7)
+
+Write down public IP address, user name, and password. They will be used to connect to VM by ssh.
+
+#### Configuring network settings
+In the settings of the created VM, open Networking menu to configure network settings (inbound port rules). This is required to restrict access to VM from the internet and allow access from specific hosts and ports only.
+
+Add two inbound port rules to be able to connect to VM using SSH (port 22) and HTTP (port 80) or HTTPS (port 443). Provide specific IP addresses or subnets.
+
+<img width="609" alt="image" src="https://github.com/kazarmax/portfolio/assets/3416261/76d52db9-0e71-4586-90d7-cf6c04fc1748">
+
+
+### 6. Downloading, installing, configuring and running Tableau Server Lunux
+
+
+
+
+### 7. Connecting Tableau Server to Amazon Redshift DW
+
+
+### 8. Publishing KPI dashboard from Tableau Desktop to Tableau Server
+
+
+### 9. Installing Tableau Server tabcmd command-line utility on Amazon Redshift host
+
+
+
+### 10. Executing commands with tabcmd to remotely perform administration tasks with Tableau Server
+
+
+
+
+
