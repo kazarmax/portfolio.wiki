@@ -9,15 +9,15 @@ Build a data warehouse using Amazon Redshift, employ dimensional data modeling t
 ## Project phases
 
 The project comprises the following phases:
-1. Creating datawarehouse using Amazon Redshift
-2. Populating datawarehouse with raw data from Superstore dataset
-3. Creating dimensional data model diagram
-4. Reorganizing and transforming raw data in staging area to conform to dimensional data model
-5. Creating Linux based virtual machine in Microsoft Azure to host Tableau Server
-6. Downloading, installing, configuring and running Tableau Server Lunux
-7. Publishing KPI dashboard from Tableau Desktop to Tableau Server and Connecting to Amazon Redshift DW
-8. Installing Tableau Server tabcmd command-line utility on Amazon Redshift host
-9. Executing commands with tabcmd to remotely perform administration tasks with Tableau Server
+1. [Creating datawarehouse using Amazon Redshift](https://github.com/kazarmax/portfolio/wiki/Deployment-scenario:-Amazon-Redshift-DW-and-Tableau-Server-Linux-in-MS-Azure#1-creating-datawarehouse-using-amazon-redshift)
+2. [Populating datawarehouse with raw data from Superstore dataset](https://github.com/kazarmax/portfolio/wiki/Deployment-scenario:-Amazon-Redshift-DW-and-Tableau-Server-Linux-in-MS-Azure#2-populating-datawarehouse-with-raw-data-from-superstore-dataset)
+3. [Creating dimensional data model diagram](https://github.com/kazarmax/portfolio/wiki/Deployment-scenario:-Amazon-Redshift-DW-and-Tableau-Server-Linux-in-MS-Azure#3-creating-dimensional-data-model-diagram)
+4. [Reorganizing and transforming raw data in staging area to conform to dimensional data model](https://github.com/kazarmax/portfolio/wiki/Deployment-scenario:-Amazon-Redshift-DW-and-Tableau-Server-Linux-in-MS-Azure#4-reorganizing-and-transforming-raw-data-in-staging-area-to-conform-to-dimensional-data-model)
+5. [Creating Linux based virtual machine in Microsoft Azure to host Tableau Server](https://github.com/kazarmax/portfolio/wiki/Deployment-scenario:-Amazon-Redshift-DW-and-Tableau-Server-Linux-in-MS-Azure#5-creating-linux-based-virtual-machine-in-microsoft-azure-to-host-tableau-server)
+6. [Downloading, installing, configuring and running Tableau Server Lunux](https://github.com/kazarmax/portfolio/wiki/Deployment-scenario:-Amazon-Redshift-DW-and-Tableau-Server-Linux-in-MS-Azure#6-downloading-installing-configuring-and-running-tableau-server-lunux)
+7. [Publishing KPI dashboard from Tableau Desktop to Tableau Server and Connecting to Amazon Redshift DW](https://github.com/kazarmax/portfolio/wiki/Deployment-scenario:-Amazon-Redshift-DW-and-Tableau-Server-Linux-in-MS-Azure#7-publishing-kpi-dashboard-from-tableau-desktop-to-tableau-server-and-connecting-to-amazon-redshift-dw)
+8. [Installing Tableau Server tabcmd command-line utility on Amazon Redshift host](https://github.com/kazarmax/portfolio/wiki/Deployment-scenario:-Amazon-Redshift-DW-and-Tableau-Server-Linux-in-MS-Azure#8-installing-tableau-server-tabcmd-command-line-utility-on-amazon-redshift-host)
+9. [Executing commands with tabcmd to remotely perform administration tasks with Tableau Server](https://github.com/kazarmax/portfolio/wiki/Deployment-scenario:-Amazon-Redshift-DW-and-Tableau-Server-Linux-in-MS-Azure#9-executing-commands-with-tabcmd-to-remotely-perform-administration-tasks-with-tableau-server)
 
 
 ### 1. Creating datawarehouse using Amazon Redshift
