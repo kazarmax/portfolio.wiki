@@ -521,7 +521,11 @@ tsm licenses activate --trial
 ```
 
 Generate a registration file in JSON format
+```
 tsm register --template > /home/vmlinuxtableau_admin/registration_file.json 
+```
+
+Fill in the registration file:
 ```
  registration_file.json
 {
