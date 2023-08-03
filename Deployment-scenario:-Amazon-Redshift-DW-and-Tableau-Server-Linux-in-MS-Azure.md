@@ -628,6 +628,11 @@ export ODBCINI=~/.odbc.ini
 export ODBCSYSINI=/etc
 ```
 
+Run to apply changes in the current shell session
+```
+source ~/.bashrc
+```
+
 Restart Tableau Server to apply changes
 ```
 tsm restart
