@@ -650,7 +650,7 @@ Open workbook with KPI dashboard, click Server -> Publish Workbook, select which
 
 If everything is done correctly, in Tableau Server you will see published dashboard
 
-<img src="https://github.com/kazarmax/portfolio/assets/3416261/93d87c4f-05b9-40f7-827f-e7a029bd1238" alt="Image" width="700">
+<img src="https://github.com/kazarmax/portfolio/assets/3416261/93d87c4f-05b9-40f7-827f-e7a029bd1238" alt="Image" height="600">
 
 Make sure that the published dashboard is connected to Amazon Redshift DW. It should look as follows:
 
@@ -679,7 +679,7 @@ Verify successful installation by checking tabcmd version. It should show `Table
 ```
 tabcmd version
 ``` 
-<img src="https://github.com/kazarmax/portfolio/assets/3416261/c48c6e05-4399-4329-a629-70648c2383a3" alt="Image" width="400">
+<img src="https://github.com/kazarmax/portfolio/assets/3416261/c48c6e05-4399-4329-a629-70648c2383a3" alt="Image" width="500">
 
 
 ### 10. Executing commands with tabcmd to remotely perform administration tasks with Tableau Server
@@ -706,7 +706,7 @@ Connect to Tableau Server. It should end with 'Succeeded' message
 tabcmd login -s http://<VM public IP> -u <tableau server admin user name> -p <tableau server admin password>
 ```
 
-<img src="https://github.com/kazarmax/portfolio/assets/3416261/03d60eea-719b-4ba8-a338-3fa60ee7184e" alt="Image" width="400">
+<img src="https://github.com/kazarmax/portfolio/assets/3416261/03d60eea-719b-4ba8-a338-3fa60ee7184e" alt="Image" width="600">
 
 
 Refresh extract 
@@ -714,7 +714,7 @@ Refresh extract
 tabcmd refreshextracts --workbook "Superstore_profit_analytical_dashboard_redshift" --project "KPI dashboards"
 ```
 
-<img src="https://github.com/kazarmax/portfolio/assets/3416261/abf68f75-86a2-41d0-9e2f-fb1350b7c0dd" alt="Image" width="400">
+<img src="https://github.com/kazarmax/portfolio/assets/3416261/abf68f75-86a2-41d0-9e2f-fb1350b7c0dd" alt="Image" width="600">
 
 
 Download png file with dashboard 
@@ -722,5 +722,5 @@ Download png file with dashboard
 tabcmd export "Superstore_profit_analytical_dashboard_redshift/Dashboard" --png -f "./dash.png"
 ```
 
-<img src="https://github.com/kazarmax/portfolio/assets/3416261/d3f617fe-4948-4ebd-a677-7e0e6cb7edbd" alt="Image" width="400">
+<img src="https://github.com/kazarmax/portfolio/assets/3416261/d3f617fe-4948-4ebd-a677-7e0e6cb7edbd" alt="Image" width="600">
 
