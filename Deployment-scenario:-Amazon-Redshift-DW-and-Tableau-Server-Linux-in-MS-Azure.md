@@ -4,7 +4,7 @@ Build a data warehouse using Amazon Redshift, employ dimensional data modeling t
 
 **Analytical solution architecture**
 
-<img width="750" alt="image" src="https://github.com/kazarmax/portfolio/assets/3416261/f6cafdf2-8606-413f-be32-3a6b63141c6c">
+<img width="720" alt="image" src="https://github.com/kazarmax/portfolio/assets/3416261/f6cafdf2-8606-413f-be32-3a6b63141c6c">
 
 ## Project phases
 
