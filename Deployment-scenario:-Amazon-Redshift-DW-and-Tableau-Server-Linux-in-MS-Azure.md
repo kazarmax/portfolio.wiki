@@ -9,16 +9,16 @@ Build a data warehouse using Amazon Redshift, employ dimensional data modeling t
 ## Project phases
 
 The project comprises the following phases:
-1. Create datawarehouse using Amazon Redshift.
-2. Populate the datawarehouse with the raw data from Superstore dataset.
-3. Create dimensional data model diagram.
-4. Organize and transform the raw data in the datawarehouse to conform the dimensional data model.
-5. Create Linux based virtual machine in Microsoft Azure to host Tableau Server.
-6. Download, install, configure and run Tableau Server Lunux.
-7. Connect Tableau Server to Amazon Redshift DW.
-8. Publish KPI dashboard created in Tableau Desktop to Tableau Server
-9. Install Tableau Server tabcmd command-line utility on Amazon Redshift host.
-10. Execute commands with tabcmd to remotely perform administration tasks with Tableau Server.
+1. Creating datawarehouse using Amazon Redshift
+2. Populating datawarehouse with raw data from Superstore dataset
+3. Creating dimensional data model diagram
+4. Reorganizing and transforming raw data in staging area to conform to dimensional data model
+5. Creating Linux based virtual machine in Microsoft Azure to host Tableau Server
+6. Downloading, installing, configuring and running Tableau Server Lunux
+7. Publishing KPI dashboard from Tableau Desktop to Tableau Server and Connecting to Amazon Redshift DW
+8. Installing Tableau Server tabcmd command-line utility on Amazon Redshift host
+9. Executing commands with tabcmd to remotely perform administration tasks with Tableau Server
+
 
 ### 1. Creating datawarehouse using Amazon Redshift
 
@@ -30,7 +30,7 @@ Make it publicly accessible. Then configure VPC security group settings (inbound
 
 On the General information page for the created cluster, copy the connection details: endpoint url, port number and database name.
 
-### 2. Populating the datawarehouse with the raw data from Superstore dataset
+### 2. Populating datawarehouse with raw data from Superstore dataset
 
 I will use staging area in DW to store raw data from the Superstore dataset as is.
 The staging area acts as a landing zone where all raw data is initially stored, then transformed, and validated before being integrated into the final storage or reporting structure.
@@ -115,7 +115,7 @@ INSERT INTO stg.returns(returned,order_id) VALUES (TRUE,'CA-2016-100867');
 INSERT INTO stg.returns(returned,order_id) VALUES (TRUE,'CA-2016-102652');
 ```
 
-### 3. Createing dimensional data model diagram
+### 3. Creating dimensional data model diagram
 
 The process of data modeling involves the systematic design and creation of a conceptual, logical, and physical representation of data structures, relationships, and rules within a given domain. It serves as a blueprint for organizing and structuring data in a way that supports efficient data management, analysis, and retrieval.
 
@@ -142,7 +142,7 @@ In this project:
 ![Physical_data_model](https://github.com/kazarmax/portfolio/blob/main/Images/physical_data_model.png "Physical data model")
 
 
-### 4. Reorganizing and transforming raw data in the staging area to conform to the dimensional data model.
+### 4. Reorganizing and transforming raw data in staging area to conform to dimensional data model
 
 > File with full transforming script [from_stg_to_dw.sql](https://github.com/kazarmax/portfolio/blob/main/SQL/from_stg_to_dw.sql)
 
@@ -447,7 +447,15 @@ Assign public IP address to it to make it publicly accessible
 
 <img width="700" alt="image" src="https://github.com/kazarmax/portfolio/assets/3416261/e0ce4cd4-e6c1-4e09-90da-4f55d2840df7">
 
+VM parameters:
+- OS: Linux (ubuntu 20.04)
+- vCPUs: 8 
+- RAM: 32 GiB
+- Public IP
+- OS disk: Standard SSD LRS, 64Gb
+
 Write down public IP address, user name, and password. They will be used to connect to VM by ssh.
+
 
 #### Configuring network settings
 In the settings of the created VM, open Networking menu to configure network settings (inbound port rules). This is required to restrict access to VM from the internet and allow access from specific hosts and ports only.
@@ -457,6 +465,7 @@ Add two inbound port rules to be able to connect to VM using SSH (port 22) and H
 <img width="609" alt="image" src="https://github.com/kazarmax/portfolio/assets/3416261/76d52db9-0e71-4586-90d7-cf6c04fc1748">
 
 Write down VM's public IP address, user name, and user password, as they will be required to connect to VM via SSH.
+
 
 ### 6. Downloading, installing, configuring and running Tableau Server Lunux
 
@@ -657,7 +666,7 @@ Make sure that the published dashboard is connected to Amazon Redshift DW. It sh
 <img src="https://github.com/kazarmax/portfolio/assets/3416261/b4ea8fd9-a9d2-487e-8e07-b2c74f542cb9" alt="Image" width="700">
 
 
-### 9. Installing Tableau Server tabcmd command-line utility on Amazon Redshift host 
+### 8. Installing Tableau Server tabcmd command-line utility on Amazon Redshift host
 
 #### Installing tabcmd
 
@@ -682,7 +691,7 @@ tabcmd version
 <img src="https://github.com/kazarmax/portfolio/assets/3416261/c48c6e05-4399-4329-a629-70648c2383a3" alt="Image" width="500">
 
 
-### 10. Executing commands with tabcmd to remotely perform administration tasks with Tableau Server
+### 9. Executing commands with tabcmd to remotely perform administration tasks with Tableau Server
 
 Perform the following remote tasks using tabcmd command line interface from Amazon Redshift host:
  - Get a list of all commands
