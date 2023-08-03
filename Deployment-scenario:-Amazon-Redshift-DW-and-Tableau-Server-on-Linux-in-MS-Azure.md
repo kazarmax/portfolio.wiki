@@ -469,7 +469,7 @@ Having Windows laptop, I use Putty to connect to linux hosts
 Specify VM's public IP address, choose SSH connection type, and port 22. Press Open, enter VM's user name and user password to connect.
 
 
-#### Downloading and installing Tableau Server Linux
+#### Downloading, installing and running Tableau Server Linux
 
 Updates the local package database 
 ```
@@ -501,20 +501,226 @@ Initialize Tableau Server's Tableau Services Manager (TSM) component and accept 
 sudo /opt/tableau/tableau_server/packages/scripts.20221.23.0615.1427/initialize-tsm --accepteula
 ```
 
+Login to Tableau Server
+```
+tsm login -u user -p password
+```
 
-### 7. Connecting Tableau Server to Amazon Redshift DW
+Activate a trial license for Tableau Server
+```
+tsm licenses activate --trial
+```
+
+Generate a registration file in JSON format
+tsm register --template > /home/vmlinuxtableau_admin/registration_file.json 
+```
+ registration_file.json
+{
+  "zip" : "",
+  "country" : "",
+  "city" : "",
+  "last_name" : "",
+  "industry" : "",
+  "eula" : "Yes",
+  "title" : "",
+  "company_employees" : "",
+  "phone" : "",
+  "company" : "",
+  "state" : "",
+  "opt_in" : "",
+  "department" : "",
+  "first_name" : "",
+  "email" : ""
+}
+```
+
+Fill in the the registration file and register Tableau Server using it:
+```
+tsm register --username 'VM_admin_user_name' --password 'VM_admin_user_password' --file /home/vmlinuxtableau_admin/registration_file.json
+```
+
+Import server configuration settings into Tableau Server 
+```
+tsm settings import -f /opt/tableau/tableau_server/packages/scripts.20221.23.0615.1427/config.json
+```
+
+Apply the configurations made in the previous steps
+```
+tsm pending-changes apply
+```
+
+Initialize and start Tableau Server
+```
+tsm initialize --start-server --request-timeout 1800
+```
+
+Create the Tableau Server administrator account
+```
+tabcmd initialuser --server 'localhost:80' --username 'tableau_admin' --password 'sdP32ZyAe#1'
+```
+
+Check Tableau Server status. It should show `Status: RUNNING`
+```
+tsm status
+```
+
+If everything is done correctly, you should be able to type in you VM's public IP in browser and see Tableau Server Sign In page. 
+
+![image](https://github.com/kazarmax/portfolio/assets/3416261/ef5ac30a-724f-48ca-81ca-20b8ec2a31a1)
+
+Use your Tableau Server administrator account credentials to sign in.
 
 
-### 8. Publishing KPI dashboard from Tableau Desktop to Tableau Server
+#### Downloading and installing ODBC driver for Amazon Redshift
+
+It is required to enable Tableau Server to connect to Amazon Redshift DW.
+
+Download ODBC driver for Amazon Redshift from the official site
+```
+wget https://s3.amazonaws.com/redshift-downloads/drivers/odbc/1.4.65.1000/AmazonRedshiftODBC-64-bit-1.4.65.1000-1.x86_64.deb
+```
+
+Install the driver
+```
+sudo apt install ./AmazonRedshiftODBC-64-bit-1.4.65.1000-1.x86_64.deb
+```
+
+Create and configure the `.odbc.ini` file in the home directory by issuing `nano .odbc.ini` and filling the file as follows:
+```
+[ODBC Data Sources]
+Amazon_Redshift_x64=Amazon Redshift (x64)
+
+[Amazon Redshift (x64)]
+Driver=/opt/amazon/redshiftodbc/lib/64/libamazonredshiftodbc64.so #path to the installed driver
+Host=<Your Amazon Redshift Host Name>
+Port=<Your Amazon Redshift Port Number>
+Database=<<Your Amazon Redshift Database name>
+locale=en-US
+```
+
+Create and configure the `/etc/odbcinst.ini` file by issuing `sudo nano /etc/odbcinst.ini`.
+Fill in the `/etc/odbcinst.ini` file as follows:
+```
+[ODBC Drivers]
+Amazon Redshift (x64)=Installed
+
+[Amazon Redshift (x64)]
+Description=Amazon Redshift ODBC Driver(64-bit)
+Driver=/opt/amazon/redshiftodbc/lib/64/libamazonredshiftodbc64.so
+```
+
+Edit the `.bashrc` file by issuing `nano .bashrc` and add the following two strings in the end of the file:
+```
+export ODBCINI=~/.odbc.ini
+export ODBCSYSINI=/etc
+```
+
+Restart Tableau Server to apply changes
+```
+tsm restart
+```
+
+Check Tableau Server status. It should show `Status: RUNNING`
+```
+tsm status
+```
+
+Validate correct installation of the driver.
+If everything is done correctly, you should see the following form by choosing the Amazon Redshift connector.
+
+![image](https://github.com/kazarmax/portfolio/assets/3416261/b4cfb9df-2a47-4209-9066-617071575b8a)
+
+Otherwise, you will see an error message about missing driver for Amazon Redshift.
 
 
-### 9. Installing Tableau Server tabcmd command-line utility on Amazon Redshift host
+### 7. Publishing KPI dashboard from Tableau Desktop to Tableau Server and Connecting to Amazon Redshift DW
+
+#### Signing-in to Tableau Server from Tableau Desktop
+
+Open Tableau Desktop, select Server, then Sign In, enter VM's public IP in format http://<VM Public IP>, click Connect.
+
+If everything is done correctly, you will see `Signed in to <VM's public IP> (Default)` in the Server menu
+
+![image](https://github.com/kazarmax/portfolio/assets/3416261/1c043e0d-11b0-496e-8cc1-06a72f0a800b)
 
 
+#### Publishing KPI dashboard to Tableau Server
+
+Open workbook with KPI dashboard, click Server -> Publish Workbook, select which sheets from workbook to publish, and click Publish.
+
+If everything is done correctly, in Tableau Server you will see published dashboard
+
+![image](https://github.com/kazarmax/portfolio/assets/3416261/93d87c4f-05b9-40f7-827f-e7a029bd1238)
+
+Make sure that the published dashboard is connected to Amazon Redshift DW. It should look as follows:
+
+![image](https://github.com/kazarmax/portfolio/assets/3416261/b4ea8fd9-a9d2-487e-8e07-b2c74f542cb9)
+
+
+### 9. Installing Tableau Server tabcmd command-line utility on Amazon Redshift host 
+
+#### Installing tabcmd
+
+Tabcmd is a command-line utility provided by Tableau Software that allows to interact with Tableau Server and perform administrative tasks remotely.
+
+In AWS Management Console, navigate to the the Amazon Redshift service and open AWS CloudShell
+
+Download tableau-tabcmd installation package.
+```
+wget https://downloads.tableau.com/esdalt/2022.1.15/tableau-tabcmd-2022-1-15.noarch.rpm
+```
+
+Install the package
+```
+sudo yum install tableau-tabcmd-2022-1-15.noarch.rpm
+```
+
+Verify successful installation by checking tabcmd version. It should show `Tableau Server Command Line Utility -- 20221.23.0615.1427`
+```
+tabcmd version
+``` 
+
+![image](https://github.com/kazarmax/portfolio/assets/3416261/c48c6e05-4399-4329-a629-70648c2383a3)
 
 ### 10. Executing commands with tabcmd to remotely perform administration tasks with Tableau Server
 
+Perform the following remote tasks using tabcmd command line interface from Amazon Redshift host:
+ - Get a list of all commands
+ - Get help about concrete command 
+ - Connect to tableau server
+ - Refresh extract for the KPI dashboard
+ - Download png file with dashboard 
+
+Get a list of all available tabcmd commands
+```
+tabcmd help commands 
+```
+
+Get help info about `addusers` command
+```
+tabcmd help addusers
+```
+
+Connect to Tableau Server. It should end with 'Succeeded' message
+```
+tabcmd login -s http://<VM public IP> -u <tableau server admin user name> -p <tableau server admin password>
+```
+
+![image](https://github.com/kazarmax/portfolio/assets/3416261/03d60eea-719b-4ba8-a338-3fa60ee7184e)
 
 
+Refresh extract 
+```
+tabcmd refreshextracts --workbook "Superstore_profit_analytical_dashboard_redshift" --project "KPI dashboards"
+```
 
+![image](https://github.com/kazarmax/portfolio/assets/3416261/abf68f75-86a2-41d0-9e2f-fb1350b7c0dd)
+
+
+Download png file with dashboard 
+```
+tabcmd export "Superstore_profit_analytical_dashboard_redshift/Dashboard" --png -f "./dash.png"
+```
+
+![image](https://github.com/kazarmax/portfolio/assets/3416261/d3f617fe-4948-4ebd-a677-7e0e6cb7edbd)
 
