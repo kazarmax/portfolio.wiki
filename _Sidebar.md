@@ -1,7 +1,9 @@
 # Portfolio Projects
+## [Data Engineering](https://github.com/kazarmax/portfolio/wiki/DATA-ENGINEERING)
+* [Deployment scenario: Amazon Redshift DW and Tableau Server Linux in MS Azure](https://github.com/kazarmax/portfolio/wiki/Deployment-scenario:-Amazon-Redshift-DW-and-Tableau-Server-Linux-in-MS-Azure)
 ## [SQL](https://github.com/kazarmax/portfolio/wiki/SQL-Projects)
 * [Data Cleaning Using SQL](https://github.com/kazarmax/portfolio/wiki/Data-Cleaning-Using-SQL)
-* [Dimensional Data Modeling (Data Warehousing)](https://github.com/kazarmax/portfolio/wiki/SQL-Projects#data-modeling)
+* [Dimensional Data Modeling (Data Warehousing) and Calculating Business Metrics](https://github.com/kazarmax/portfolio/wiki/SQL-Projects#data-modeling)
 * [Solving SQL Exercises](https://github.com/kazarmax/portfolio/wiki/Solving-SQL-exercises)
 ## [Python](https://github.com/kazarmax/portfolio/wiki/PYTHON-Projects)
 * [Cleaning Data using Python](https://github.com/kazarmax/portfolio/wiki/Cleaning-Data-using-Python)
