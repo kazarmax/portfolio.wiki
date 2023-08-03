@@ -4,7 +4,7 @@ Build a data warehouse using Amazon Redshift, employ dimensional data modeling t
 
 **Analytical solution architecture**
 
-<img width="705" alt="image" src="https://github.com/kazarmax/portfolio/assets/3416261/f6cafdf2-8606-413f-be32-3a6b63141c6c">
+<img width="750" alt="image" src="https://github.com/kazarmax/portfolio/assets/3416261/f6cafdf2-8606-413f-be32-3a6b63141c6c">
 
 ## Project phases
 
@@ -445,7 +445,7 @@ SELECT * FROM dw.returns;
 Sign in to the Azure portal (https://portal.azure.com/), choose 'Virtual machines' service and click 'Create' button to create virtual machine.
 Assign public IP address to it to make it publicly accessible
 
-![image](https://github.com/kazarmax/portfolio/assets/3416261/e0ce4cd4-e6c1-4e09-90da-4f55d2840df7)
+<img width="700" alt="image" src="https://github.com/kazarmax/portfolio/assets/3416261/e0ce4cd4-e6c1-4e09-90da-4f55d2840df7">
 
 Write down public IP address, user name, and password. They will be used to connect to VM by ssh.
 
@@ -566,7 +566,7 @@ tsm status
 
 If everything is done correctly, you should be able to type in you VM's public IP in browser and see Tableau Server Sign In page. 
 
-![image](https://github.com/kazarmax/portfolio/assets/3416261/ef5ac30a-724f-48ca-81ca-20b8ec2a31a1)
+<img src="https://github.com/kazarmax/portfolio/assets/3416261/ef5ac30a-724f-48ca-81ca-20b8ec2a31a1" alt="Image" width="700">
 
 Use your Tableau Server administrator account credentials to sign in.
 
@@ -628,7 +628,7 @@ tsm status
 Validate correct installation of the driver.
 If everything is done correctly, you should see the following form by choosing the Amazon Redshift connector.
 
-![image](https://github.com/kazarmax/portfolio/assets/3416261/b4cfb9df-2a47-4209-9066-617071575b8a)
+<img src="https://github.com/kazarmax/portfolio/assets/3416261/fec0a4de-3f52-4762-b1d0-0a9b7a446697" width="500">
 
 Otherwise, you will see an error message about missing driver for Amazon Redshift.
 
@@ -641,7 +641,7 @@ Open Tableau Desktop, select Server, then Sign In, enter VM's public IP in forma
 
 If everything is done correctly, you will see `Signed in to <VM's public IP> (Default)` in the Server menu
 
-![image](https://github.com/kazarmax/portfolio/assets/3416261/1c043e0d-11b0-496e-8cc1-06a72f0a800b)
+<img src="https://github.com/kazarmax/portfolio/assets/3416261/1c043e0d-11b0-496e-8cc1-06a72f0a800b" alt="Image" width="700">
 
 
 #### Publishing KPI dashboard to Tableau Server
@@ -650,11 +650,11 @@ Open workbook with KPI dashboard, click Server -> Publish Workbook, select which
 
 If everything is done correctly, in Tableau Server you will see published dashboard
 
-![image](https://github.com/kazarmax/portfolio/assets/3416261/93d87c4f-05b9-40f7-827f-e7a029bd1238)
+<img src="https://github.com/kazarmax/portfolio/assets/3416261/93d87c4f-05b9-40f7-827f-e7a029bd1238" alt="Image" width="700">
 
 Make sure that the published dashboard is connected to Amazon Redshift DW. It should look as follows:
 
-![image](https://github.com/kazarmax/portfolio/assets/3416261/b4ea8fd9-a9d2-487e-8e07-b2c74f542cb9)
+<img src="https://github.com/kazarmax/portfolio/assets/3416261/b4ea8fd9-a9d2-487e-8e07-b2c74f542cb9" alt="Image" width="700">
 
 
 ### 9. Installing Tableau Server tabcmd command-line utility on Amazon Redshift host 
@@ -679,8 +679,8 @@ Verify successful installation by checking tabcmd version. It should show `Table
 ```
 tabcmd version
 ``` 
+<img src="https://github.com/kazarmax/portfolio/assets/3416261/c48c6e05-4399-4329-a629-70648c2383a3" alt="Image" width="400">
 
-![image](https://github.com/kazarmax/portfolio/assets/3416261/c48c6e05-4399-4329-a629-70648c2383a3)
 
 ### 10. Executing commands with tabcmd to remotely perform administration tasks with Tableau Server
 
@@ -706,7 +706,7 @@ Connect to Tableau Server. It should end with 'Succeeded' message
 tabcmd login -s http://<VM public IP> -u <tableau server admin user name> -p <tableau server admin password>
 ```
 
-![image](https://github.com/kazarmax/portfolio/assets/3416261/03d60eea-719b-4ba8-a338-3fa60ee7184e)
+<img src="https://github.com/kazarmax/portfolio/assets/3416261/03d60eea-719b-4ba8-a338-3fa60ee7184e" alt="Image" width="400">
 
 
 Refresh extract 
@@ -714,7 +714,7 @@ Refresh extract
 tabcmd refreshextracts --workbook "Superstore_profit_analytical_dashboard_redshift" --project "KPI dashboards"
 ```
 
-![image](https://github.com/kazarmax/portfolio/assets/3416261/abf68f75-86a2-41d0-9e2f-fb1350b7c0dd)
+<img src="https://github.com/kazarmax/portfolio/assets/3416261/abf68f75-86a2-41d0-9e2f-fb1350b7c0dd" alt="Image" width="400">
 
 
 Download png file with dashboard 
@@ -722,5 +722,5 @@ Download png file with dashboard
 tabcmd export "Superstore_profit_analytical_dashboard_redshift/Dashboard" --png -f "./dash.png"
 ```
 
-![image](https://github.com/kazarmax/portfolio/assets/3416261/d3f617fe-4948-4ebd-a677-7e0e6cb7edbd)
+<img src="https://github.com/kazarmax/portfolio/assets/3416261/d3f617fe-4948-4ebd-a677-7e0e6cb7edbd" alt="Image" width="400">
 
