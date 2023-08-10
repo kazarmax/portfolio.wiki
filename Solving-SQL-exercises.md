@@ -664,3 +664,14 @@ GROUP BY
   account_id
 ```
 
+#### QuickBooks vs TurboTax _(DataLemur)_
+Intuit provides a range of tax filing products, including TurboTax and QuickBooks, available in various versions.
+Write a query to determine the total number of tax filings made using TurboTax and QuickBooks. Each user can file taxes once a year using only one product.
+
+``` sql
+SELECT
+  SUM(CASE WHEN product LIKE 'TurboTax%' THEN 1 ELSE 0 END) AS turbotax_total,
+  SUM(CASE WHEN product LIKE 'QuickBooks%' THEN 1 ELSE 0 END) AS quickbooks_total
+FROM
+  filed_taxes
+```
