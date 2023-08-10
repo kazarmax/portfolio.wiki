@@ -690,10 +690,29 @@ GROUP BY merchant_id
 ORDER BY total_transaction DESC
 ```
 
+#### Subject Matter Experts _(DataLemur)_
+You are tasked with identifying Subject Matter Experts (SMEs) at Accenture based on their work experience in specific domains. An employee qualifies as an SME if they meet either of the following criteria:
+
+ - They have 8 or more years of work experience in a single domain.
+ - They have 12 or more years of work experience across two different domains.
+
+Write a query to return the employee IDs of all the subject matter experts at Accenture.
+
+``` sql
+SELECT 
+  employee_id
+FROM
+  employee_expertise
+GROUP BY employee_id
+HAVING
+  SUM(years_of_experience) >= 8 AND COUNT(DISTINCT domain) = 1
+  OR
+  SUM(years_of_experience) >= 12 AND COUNT(DISTINCT domain) = 2
+```
+
 #### Title _(DataLemur)_
 Description
 
 ``` sql
 
 ```
-
