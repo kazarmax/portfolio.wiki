@@ -735,3 +735,26 @@ Description
 ``` sql
 
 ```
+
+#### Who Made Quota? _(DataLemur)_
+As a data analyst on the Oracle Sales Operations team, you are given a list of salespeople’s deals, and the annual quota they need to hit.
+
+Write a query that outputs each employee id and whether they hit the quota or not ('yes' or 'no'). Order the results by employee id in ascending order.
+
+Definitions:
+ - `deal_size`: Deals acquired by a salesperson in the year. Each salesperson may have more than 1 deal.
+ - `quota`: Total annual quota for each salesperson.
+
+``` sql
+SELECT
+  d.employee_id,
+  CASE WHEN SUM(deal_size) >= quota THEN 'yes' ELSE 'no' END AS made_quota
+FROM
+  deals AS d   
+JOIN sales_quotas AS s USING(employee_id)
+GROUP BY
+  d.employee_id,
+  quota
+ORDER BY
+  d.employee_id
+```
