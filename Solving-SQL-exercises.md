@@ -729,13 +729,6 @@ ORDER BY
 LIMIT 3
 ```
 
-#### Title _(DataLemur)_
-Description
-
-``` sql
-
-```
-
 #### Who Made Quota? _(DataLemur)_
 As a data analyst on the Oracle Sales Operations team, you are given a list of salespeople’s deals, and the annual quota they need to hit.
 
@@ -757,4 +750,11 @@ GROUP BY
   quota
 ORDER BY
   d.employee_id
+```
+
+#### Title _(DataLemur)_
+Description
+
+``` sql
+
 ```
