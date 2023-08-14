@@ -450,6 +450,37 @@ FROM
     JOIN phone_info AS receiver ON calls.receiver_id = receiver.caller_id
 ```
 
+#### Spotify Streaming History _(DataLemur)_
+You're given two tables containing data on Spotify users' streaming activity: `songs_history` which has historical streaming data, and `songs_weekly` which has data from the current week.
+
+Write a query that outputs the user ID, song ID, and cumulative count of song plays up to August 4th, 2022, sorted in descending order.
+
+Assume that there may be new users or songs in the `songs_weekly` table that are not present in the `songs_history` table.
+
+Definitions:
+ - `song_weeklytable` only contains data for the week of August 1st to August 7th, 2022.
+ - `songs_history` table contains data up to July 31st, 2022. The query should include historical data from this table.
+
+``` sql
+WITH weekly_history_cte AS (
+SELECT
+  user_id,
+  song_id,
+  COUNT(listen_time) AS song_plays
+FROM
+  songs_weekly
+WHERE DATE_TRUNC('day', listen_time) < '08/05/2022'
+GROUP BY user_id, song_id)
+SELECT
+  COALESCE(sh.user_id, wh.user_id) AS user_id,
+  COALESCE(sh.song_id, wh.song_id) AS song_id,
+  COALESCE(sh.song_plays, 0) + COALESCE(wh.song_plays, 0) AS song_plays
+FROM
+  weekly_history_cte AS wh
+FULL JOIN songs_history AS sh USING(user_id, song_id)
+ORDER BY song_plays DESC
+```
+
 #### Page With No Likes _(DataLemur)_
 Assume you're given two tables containing data about Facebook Pages and their respective likes (as in "Like a Facebook Page").
 Write a query to return the IDs of the Facebook pages that have zero likes. The output should be sorted in ascending order based on the page IDs.
