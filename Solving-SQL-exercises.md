@@ -481,6 +481,26 @@ FULL JOIN songs_history AS sh USING(user_id, song_id)
 ORDER BY song_plays DESC
 ```
 
+#### Mean, Median, Mode _(DataLemur)_
+You're given a list of numbers representing the number of emails in the inbox of Microsoft Outlook users. Before the Product Management team can start developing features related to bulk-deleting email or achieving inbox zero, they simply want to find the mean, median, and mode for the emails.
+
+Display the output of mean, median and mode (in this order), with the mean rounded to the nearest integer. It should be assumed that there are no ties for the mode.
+
+``` sql
+SELECT
+  ROUND(AVG(email_count)) AS mean,
+  PERCENTILE_CONT(0.5) WITHIN GROUP(ORDER BY email_count) AS median,
+  MODE() WITHIN GROUP(ORDER BY email_count) AS mode
+FROM inbox_stats
+```
+
+#### ... _(DataLemur)_
+...
+
+``` sql
+...
+```
+
 #### Page With No Likes _(DataLemur)_
 Assume you're given two tables containing data about Facebook Pages and their respective likes (as in "Like a Facebook Page").
 Write a query to return the IDs of the Facebook pages that have zero likes. The output should be sorted in ascending order based on the page IDs.
