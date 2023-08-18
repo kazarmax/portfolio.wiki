@@ -543,6 +543,31 @@ SELECT
 FROM cat_num_cte
 ```
 
+Booking Referral Source ... _(DataLemur)_
+The Airbnb marketing analytics team is trying to understand what are the most common marketing channels that lead users to book their first rental on Airbnb.
+
+Write a query to find the top marketing channel and percentage of first rental bookings from the aforementioned marketing channel. Round the percentage to the closest integer. Assume there are no ties.
+
+Marketing channel with null values should be incorporated in the percentage of first bookings calculation, but the top channel should not be a null value. Meaning, we cannot have null as the top marketing channel.
+
+``` sql
+WITH first_bookings_cte AS (
+SELECT
+  *,
+  ROW_NUMBER() OVER(PARTITION BY user_id ORDER BY booking_date) AS booking_no
+FROM
+  bookings
+JOIN booking_attribution USING(booking_id))
+SELECT
+  channel,
+  ROUND(100.0 * COUNT(*) / SUM(COUNT(*)) OVER()) AS first_booking_pct
+FROM first_bookings_cte
+WHERE booking_no = 1
+GROUP BY channel
+ORDER BY COUNT(channel) DESC
+LIMIT 1
+```
+
 #### ... _(DataLemur)_
 ...
 
