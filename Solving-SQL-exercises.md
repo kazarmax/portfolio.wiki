@@ -543,7 +543,7 @@ SELECT
 FROM cat_num_cte
 ```
 
-Booking Referral Source ... _(DataLemur)_
+#### Booking Referral Source _(DataLemur)_
 The Airbnb marketing analytics team is trying to understand what are the most common marketing channels that lead users to book their first rental on Airbnb.
 
 Write a query to find the top marketing channel and percentage of first rental bookings from the aforementioned marketing channel. Round the percentage to the closest integer. Assume there are no ties.
