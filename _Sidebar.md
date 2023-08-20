@@ -6,7 +6,7 @@
 * [Dimensional Data Modeling (Data Warehousing) and Calculating Business Metrics](https://github.com/kazarmax/portfolio/wiki/SQL-Projects#data-modeling)
 * [Solving SQL Exercises](https://github.com/kazarmax/portfolio/wiki/Solving-SQL-exercises)
 ## [Python](https://github.com/kazarmax/portfolio/wiki/PYTHON-Projects)
-* [Relationship analysis with Python and pandas](https://github.com/kazarmax/portfolio/wiki/Analyzing-relationship-between-development-team-estimates-in-abstract-story-points-and-real-calendar-days)
+* [Relationship analysis with Python and pandas](https://github.com/kazarmax/portfolio/wiki/Relationship-analysis-with-Python-and-pandas)
 * [Cleaning Data using Python](https://github.com/kazarmax/portfolio/wiki/Cleaning-Data-using-Python)
 ## [Tableau](https://github.com/kazarmax/portfolio/wiki/TABLEAU-Projects)
 * [KPI Dashboard](https://github.com/kazarmax/portfolio/wiki/TABLEAU-Projects#superstore-kpi-dashboard)
