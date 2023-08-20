@@ -1,5 +1,5 @@
 ## Project goal
-The project aimed to help product owners and product managers translate dev completion estimates given by development team in abstract story points to real calendar days and forecast project due dates based on them.
+The project aimed to help product owners and product managers translate dev completion estimates, given by development team in abstract story points, to real calendar days and forecast project due dates based on them.
 
 ## Used tools
 
