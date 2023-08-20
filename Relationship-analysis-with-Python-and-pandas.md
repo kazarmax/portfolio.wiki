@@ -5,6 +5,7 @@ Product owners and product managers of product development teams.
 
 #### Pain and problem
 Product owners and product managers needed to understand how many calendar days it would take to develop a new feature. 
+
 The problem was that developers gave estimates in abstract story points (for example, 1sp, 5sp, 9sp) and it was not clear how to convert it to calendar days. The common approach was to multiply story points by the coefficient of 2 or 3, but the accuracy suffered much.
 
 #### Solution
