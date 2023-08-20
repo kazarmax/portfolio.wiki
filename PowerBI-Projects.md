@@ -43,3 +43,148 @@ year_param = CALCULATETABLE(
 )
 ```
 
+For `month_param` parameter:
+```
+month_param = CALCULATETABLE(
+    VALUES('dw calendar'[month]),
+    'dw calendar'[date_id] IN VALUES('dw sales'[order_date_id])
+)
+```
+
+For `Customers CY` measure:
+```
+Customers CY = CALCULATE(
+    DISTINCTCOUNT('dw sales'[customer_id]),
+    'dw calendar'[year] = SELECTEDVALUE(year_param[year]),
+    'dw calendar'[month] = SELECTEDVALUE(month_param[month])
+)
+```
+
+For `Customers PY` measure:
+```
+Customers PY = CALCULATE(
+    DISTINCTCOUNT('dw sales'[customer_id]),
+    'dw calendar'[year] = SELECTEDVALUE(year_param[year]) - 1,
+    'dw calendar'[month] = SELECTEDVALUE(month_param[month])
+)
+```
+
+For `Customers YoY change` measure:
+```
+Customers YoY change = DIVIDE(([Customers CY] - [Customers PY]), [Customers PY], 0)
+```
+
+For `Orders CY` measure:
+```
+Orders CY = CALCULATE(
+    DISTINCTCOUNT('dw sales'[order_id]),
+    'dw calendar'[year] = SELECTEDVALUE(year_param[year]),
+    'dw calendar'[month] = SELECTEDVALUE(month_param[month])
+)
+```
+
+For `Orders PY` measure:
+```
+Orders PY = CALCULATE(
+    DISTINCTCOUNT('dw sales'[order_id]),
+    'dw calendar'[year] = SELECTEDVALUE(year_param[year]) - 1,
+    'dw calendar'[month] = SELECTEDVALUE(month_param[month])
+)
+```
+
+For `Orders YoY change` measure:
+```
+Orders YoY change = DIVIDE(([Orders CY] - [Orders PY]), [Orders PY], 0)
+```
+
+For `Profit CY` measure:
+```
+Profit CY = CALCULATE(
+    SUM('dw sales'[profit]),
+    'dw calendar'[year] = SELECTEDVALUE(year_param[year]),
+    'dw calendar'[month] = SELECTEDVALUE(month_param[month])
+)
+```
+
+For `Profit PY` measure:
+```
+Profit PY = CALCULATE(
+    SUM('dw sales'[profit]),
+    'dw calendar'[year] = SELECTEDVALUE(year_param[year]) - 1,
+    'dw calendar'[month] = SELECTEDVALUE(month_param[month])
+)
+```
+
+For `Profit YoY change` measure:
+```
+Profit YoY change = DIVIDE(([Profit CY] - [Profit PY]), [Profit PY], 0)
+```
+
+For `profit_per_order CY` measure:
+```
+profit_per_order CY = CALCULATE(
+    SUM('dw sales'[profit])/DISTINCTCOUNT('dw sales'[order_id]),
+    'dw calendar'[year] = SELECTEDVALUE(year_param[year]),
+    'dw calendar'[month] = SELECTEDVALUE(month_param[month])
+)
+```
+
+For `Profit per Order PY` measure:
+```
+Profit per Order PY = CALCULATE(
+    SUM('dw sales'[profit])/DISTINCTCOUNT('dw sales'[order_id]),
+    'dw calendar'[year] = SELECTEDVALUE(year_param[year]) - 1,
+    'dw calendar'[month] = SELECTEDVALUE(month_param[month])
+)
+```
+
+For `Profit per Order YoY change` measure:
+```
+Profit per Order YoY change = DIVIDE(([profit_per_order CY] - [Profit per Order PY]), [Profit per Order PY], 0)
+```
+
+For `Sales CY` measure:
+```
+Sales CY = CALCULATE(
+    SUM('dw sales'[sales]),
+    'dw calendar'[year] = SELECTEDVALUE(year_param[year]),
+    'dw calendar'[month] = SELECTEDVALUE(month_param[month])
+)
+```
+
+For `Sales PY` measure:
+```
+Sales PY = CALCULATE(
+    SUM('dw sales'[sales]),
+    'dw calendar'[year] = SELECTEDVALUE(year_param[year]) - 1,
+    'dw calendar'[month] = SELECTEDVALUE(month_param[month])
+)
+```
+
+For `Sales YoY change` measure:
+```
+Sales YoY change = DIVIDE('dw sales'[Sales CY] - 'dw sales'[Sales PY], 'dw sales'[Sales PY], 0)
+```
+
+For `sales_per_customer CY` measure:
+```
+sales_per_customer CY = CALCULATE(
+    SUM('dw sales'[sales]) / DISTINCTCOUNT('dw sales'[customer_id]),
+    'dw calendar'[year] = SELECTEDVALUE(year_param[year]),
+    'dw calendar'[month] = SELECTEDVALUE(month_param[month])
+)
+```
+
+For `sales_per_customer PY` measure:
+```
+sales_per_customer PY = CALCULATE(
+    SUM('dw sales'[sales]) / DISTINCTCOUNT('dw sales'[customer_id]),
+    'dw calendar'[year] = SELECTEDVALUE(year_param[year]) - 1,
+    'dw calendar'[month] = SELECTEDVALUE(month_param[month])
+)
+```
+
+For `Sales per customer YoY change` measure:
+```
+Sales per customer YoY change = DIVIDE(('dw sales'[sales_per_customer CY] - 'dw sales'[sales_per_customer PY]), 'dw sales'[sales_per_customer PY], 0)
+```
