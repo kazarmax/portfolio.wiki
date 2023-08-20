@@ -32,3 +32,14 @@ The following blocks are used in the dashboard:
   - Sales and Profit Dynamics (by year and month)
   - Sales and Profit by Product Category
   - Sales and Profit by Customer Segment
+
+### Used DAX expressions
+
+For `year_param` parameter:
+```
+year_param = CALCULATETABLE(
+    VALUES('dw calendar'[year]),
+    'dw calendar'[date_id] IN VALUES('dw sales'[order_date_id])
+)
+```
+
