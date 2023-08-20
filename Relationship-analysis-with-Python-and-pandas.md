@@ -14,7 +14,7 @@ Based on the problem description, I came up with the following solution:
 * Provide opportunity to forecast calendar days and completion date for feature development having story points estimate as input.
 
 ## Data
-Historical data with development team project statistics from issue tracking system (Jira) obtained via API.
+Historical data with completed development team project from issue tracking system (Jira) obtained via API.
 
 ## Used tools
 * Jupyter notebook
