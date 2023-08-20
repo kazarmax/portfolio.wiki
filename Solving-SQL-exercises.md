@@ -568,6 +568,25 @@ ORDER BY COUNT(channel) DESC
 LIMIT 1
 ```
 
+#### User Shopping Sprees _(DataLemur)_
+In an effort to identify high-value customers, Amazon asked for your help to obtain data about users who go on shopping sprees. A shopping spree occurs when a user makes purchases on 3 or more consecutive days.
+
+List the user IDs who have gone on at least 1 shopping spree in ascending order
+
+``` sql
+SELECT
+  t1.user_id
+FROM
+  transactions AS t1
+JOIN transactions AS t2 
+  ON t1.user_id = t2.user_id
+     AND t1.transaction_date = t2.transaction_date - INTERVAL '1 day'
+JOIN transactions AS t3
+  ON t1.user_id = t3.user_id
+     AND t1.transaction_date = t3.transaction_date - INTERVAL '2 days'
+ORDER BY t1.user_id
+```
+
 #### ... _(DataLemur)_
 ...
 
