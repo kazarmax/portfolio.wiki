@@ -592,6 +592,7 @@ As a data analyst at Uber, it's your job to report the latest metrics for specif
 
 Uber wants to know the average delay between the day of user sign-up and the day of their 2nd ride. Write a query to pull the average 2nd ride delay for "in-the-moment" Uber users. Round the answer to 2-decimal places.
 
+Solution 1 - using `ARRAY_AGG` function
 ``` sql
 SELECT
   ROUND(AVG(second_ride_delay), 2) AS average_delay
@@ -609,6 +610,27 @@ FROM
     COUNT(ride_id) > 1
     AND MIN(ride_date) = registration_date
 ) AS in_the_moment_rides
+```
+
+Solution 2 - using `WINDOW` functions
+``` sql
+WITH ordered_rides AS (
+SELECT
+  user_id,
+  ride_id,
+  registration_date,
+  ride_date,
+  MIN(ride_date) OVER(PARTITION BY user_id ORDER BY ride_date) AS first_ride,
+  row_number() OVER(PARTITION BY user_id ORDER BY ride_date) AS ride_order
+FROM
+  rides
+JOIN users USING(user_id))
+SELECT
+  ROUND(AVG(ride_date - registration_date), 2) AS average_delay
+FROM ordered_rides
+WHERE 
+  ride_order = 2
+  AND first_ride = registration_date
 ```
 
 #### ... _(DataLemur)_
