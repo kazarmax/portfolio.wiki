@@ -9,6 +9,7 @@
 * [Relationship analysis with Python and pandas](https://github.com/kazarmax/portfolio/wiki/Relationship-analysis-with-Python-and-pandas)
 * [Cleaning Data using Python](https://github.com/kazarmax/portfolio/wiki/Cleaning-Data-using-Python)
 ## [Tableau](https://github.com/kazarmax/portfolio/wiki/TABLEAU-Projects)
+* [Personal Weight Loss Monitor](https://github.com/kazarmax/portfolio/wiki/TABLEAU-Projects#personal-weight-loss-monitor-dashboard)
 * [KPI Dashboard](https://github.com/kazarmax/portfolio/wiki/TABLEAU-Projects#superstore-kpi-dashboard)
 * [Discount Policy Efficiency Investigation](https://github.com/kazarmax/portfolio/wiki/TABLEAU-Projects#discount-policy-efficiency-investigation-dashboard)
 * [Airline Customer Satisfaction Analysis](https://github.com/kazarmax/portfolio/wiki/TABLEAU-Projects#airline-customer-satisfaction-dashboard)
