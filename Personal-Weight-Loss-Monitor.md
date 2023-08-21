@@ -1,5 +1,5 @@
 ## Project goal
-I decided to lose some excess weight and started my burning weight journey.
+I decided to lose some excess weight and started my burning journey.
 I created a personal Weight Loss Monitor dashboard using Tableau to make this process transparent and data-driven.
 
 Besides bringing transparency, I wanted to answer the following questions:
