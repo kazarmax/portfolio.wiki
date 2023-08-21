@@ -587,6 +587,30 @@ JOIN transactions AS t3
 ORDER BY t1.user_id
 ```
 
+#### 2nd Ride Delay _(DataLemur)_
+As a data analyst at Uber, it's your job to report the latest metrics for specific groups of Uber users. Some riders create their Uber account the same day they book their first ride; the rider engagement team calls them "in-the-moment" users.
+
+Uber wants to know the average delay between the day of user sign-up and the day of their 2nd ride. Write a query to pull the average 2nd ride delay for "in-the-moment" Uber users. Round the answer to 2-decimal places.
+
+``` sql
+SELECT
+  ROUND(AVG(second_ride_delay), 2) AS average_delay
+FROM
+(
+  SELECT
+    CAST((ARRAY_AGG(ride_date ORDER BY ride_date))[2] AS date) - registration_date AS second_ride_delay
+  FROM
+    rides
+  JOIN users USING(user_id)
+  GROUP BY
+    rides.user_id,
+    registration_date
+  HAVING 
+    COUNT(ride_id) > 1
+    AND MIN(ride_date) = registration_date
+) AS in_the_moment_rides
+```
+
 #### ... _(DataLemur)_
 ...
 
