@@ -640,6 +640,29 @@ WHERE
 ...
 ```
 
+#### Google Maps Flagged UGC _(DataLemur)_
+As a Data Analyst on the Google Maps User Generated Content team, you and your Product Manager are investigating user-generated content (UGC) – photos and reviews that independent users upload to Google Maps.
+
+Write a query to determine which type of place (`place_category`) attracts the most UGC tagged as "off-topic". In the case of a tie, show the output in ascending order of `place_category`.
+
+``` sql
+WITH cte AS (
+SELECT
+  place_category,
+  COUNT(content_id) AS tag_qty
+FROM
+  place_info
+JOIN maps_ugc_review USING(place_id)
+WHERE content_tag = 'Off-topic'
+GROUP BY place_category)
+SELECT
+  place_category
+FROM cte
+WHERE tag_qty = (SELECT MAX(tag_qty) FROM cte)
+ORDER BY
+  tag_qty DESC, place_category
+```
+
 #### Page With No Likes _(DataLemur)_
 Assume you're given two tables containing data about Facebook Pages and their respective likes (as in "Like a Facebook Page").
 Write a query to return the IDs of the Facebook pages that have zero likes. The output should be sorted in ascending order based on the page IDs.
