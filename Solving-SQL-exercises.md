@@ -642,7 +642,7 @@ Assumptions:
 * A person can work at multiple companies.
 * In the case of multiple companies, use the one with largest follower base.
 
-Solution 1 - using window functions
+Solution 1 - using WINDOW functions
 ``` sql
 WITH followers_cte AS (
 SELECT
@@ -664,7 +664,7 @@ WHERE
 ORDER BY profile_id
 ```
 
-Solution 2 - using group_by
+Solution 2 - using GROUP BY
 ``` sql
 SELECT
   pp.profile_id
