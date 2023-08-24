@@ -633,6 +633,50 @@ WHERE
   AND first_ride = registration_date
 ```
 
+#### LinkedIn Power Creators (Part 2) _(DataLemur)_
+The LinkedIn Creator team is looking for power creators who use their personal profile as a company or influencer page. This means that if someone's Linkedin page has more followers than all the company they work for, we can safely assume that person is a Power Creator. Keep in mind that if a person works at multiple companies, we should take into account the company with the most followers.
+
+Write a query to return the IDs of these LinkedIn power creators in ascending order.
+
+Assumptions:
+* A person can work at multiple companies.
+* In the case of multiple companies, use the one with largest follower base.
+
+Solution 1 - using window functions
+``` sql
+WITH followers_cte AS (
+SELECT
+  pp.profile_id,
+  pp.followers AS profile_followers,
+  ec.company_id,
+  cp.followers AS company_followers,
+  ROW_NUMBER() OVER(PARTITION BY profile_id ORDER BY cp.followers DESC) AS rnk
+FROM
+  personal_profiles AS pp
+JOIN employee_company AS ec ON pp.profile_id = ec.personal_profile_id
+JOIN company_pages AS cp ON cp.company_id = ec.company_id)
+SELECT
+  profile_id
+FROM followers_cte
+WHERE
+  rnk = 1
+  AND profile_followers > company_followers
+ORDER BY profile_id
+```
+
+Solution 2 - using group_by
+``` sql
+SELECT
+  pp.profile_id
+FROM
+  personal_profiles pp
+JOIN employee_company ec ON ec.personal_profile_id = pp.profile_id
+JOIN company_pages cp ON cp.company_id = ec.company_id
+GROUP BY pp.profile_id, pp.followers
+HAVING pp.followers > MAX(cp.followers)
+ORDER BY pp.profile_id
+```
+
 #### ... _(DataLemur)_
 ...
 
