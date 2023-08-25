@@ -677,6 +677,20 @@ HAVING pp.followers > MAX(cp.followers)
 ORDER BY pp.profile_id
 ```
 
+#### Unique Money Transfer Relationships _(DataLemur)_
+You are given a table of PayPal payments showing the payer, the recipient, and the amount paid. A two-way unique relationship is established when two people send money back and forth. Write a query to find the number of two-way unique relationships in this data.
+
+Assumption: A payer can send money to the same recipient multiple times.
+
+``` sql
+SELECT
+  COUNT(payer_id) / 2 AS unique_relationships
+FROM
+  (SELECT payer_id, recipient_id FROM payments
+   INTERSECT
+   SELECT recipient_id, payer_id FROM payments) AS relationships
+```
+
 #### ... _(DataLemur)_
 ...
 
