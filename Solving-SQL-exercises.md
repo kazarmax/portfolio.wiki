@@ -729,6 +729,22 @@ GROUP BY user_id
 ORDER BY user_id
 ```
 
+#### Photoshop Revenue Analysis _(DataLemur)_
+For every customer that bought Photoshop, return a list of the customers, and the total spent on all the products except for Photoshop products.
+
+Sort your answer by customer ids in ascending order.
+
+``` sql
+SELECT
+  customer_id,
+  SUM(revenue) - SUM(CASE WHEN product = 'Photoshop' THEN revenue ELSE NULL END) AS revenue
+FROM
+  adobe_transactions
+GROUP BY customer_id
+HAVING SUM(revenue) - SUM(CASE WHEN product = 'Photoshop' THEN revenue ELSE NULL END) IS NOT NULL
+ORDER BY customer_id
+```
+
 #### ... _(DataLemur)_
 ...
 
