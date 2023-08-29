@@ -782,6 +782,61 @@ ORDER BY
   employee_id
 ```
 
+#### Average Deal Size (Part 2)  _(DataLemur)_
+Assuming Salesforce operates on a per user (per seat) pricing model, we have a table containing contracts data.
+
+Write a query to calculate the average annual revenue per Salesforce customer in three market segments: SMB, Mid-Market, and Enterprise. Each customer is represented by a single contract. Format the output to match the structure shown in the Example Output section below.
+
+Assumptions:
+* Yearly seat cost refers to the cost per seat.
+* Each customer is represented by one contract.
+* The market segments are categorized as:
+   * SMB (less than 100 employees)
+   * Mid-Market (100 to 999 employees)
+   * Enterprise (1000 employees or more)
+* The terms "average deal size" and "average revenue" refer to the same concept which is the average annual revenue generated per customer in each market segment.
+
+``` sql
+WITH customer_segments AS (
+  SELECT
+    *,
+    CASE
+      WHEN employee_count < 100 THEN 'SMB'
+      WHEN employee_count <= 999 THEN 'Mid-Market'
+      ELSE 'Enterprise'
+    END AS segment
+  FROM
+    customers
+  LEFT JOIN contracts USING(customer_id)
+),
+segment_avg_revenue AS (
+  SELECT
+    segment,
+    SUM(num_seats * yearly_seat_cost) 
+        / COUNT(DISTINCT customer_id) AS avg_revenue
+  FROM customer_segments
+  GROUP BY segment
+)
+SELECT
+  (SELECT avg_revenue FROM segment_avg_revenue WHERE segment = 'SMB') AS smb_avg_revenue,
+  (SELECT avg_revenue FROM segment_avg_revenue WHERE segment = 'Mid-Market') AS mid_avg_revenue,
+  (SELECT avg_revenue FROM segment_avg_revenue WHERE segment = 'Enterprise') AS enterprise_avg_revenue
+```
+
+#### ... _(DataLemur)_
+...
+
+``` sql
+...
+```
+
+#### ... _(DataLemur)_
+...
+
+``` sql
+...
+```
+
 #### ... _(DataLemur)_
 ...
 
