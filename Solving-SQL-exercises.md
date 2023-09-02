@@ -836,6 +836,46 @@ FROM (
   HAVING COUNT(DISTINCT purchase_date::DATE) > 1) t
 ```
 
+#### Compensation Outliers _(DataLemur)_
+Your team at Accenture is helping a Fortune 500 client revamp their compensation and benefits program. The first step in this analysis is to manually review employees who are potentially overpaid or underpaid.
+
+An employee is considered to be potentially overpaid if they earn more than *2 times the average salary* for people with the same title. Similarly, an employee might be underpaid if they earn less than *half of the average* for their title. We'll refer to employees who are both underpaid and overpaid as compensation outliers for the purposes of this problem.
+
+Write a query that shows the following data for each compensation outlier: employee ID, salary, and whether they are potentially overpaid or potentially underpaid.
+
+``` sql
+WITH average_title_salary AS (
+SELECT
+  *,
+  CASE
+    WHEN salary > 2 * AVG(salary) OVER(PARTITION BY title)
+      THEN 'Overpaid'
+    WHEN salary < 0.5 * AVG(salary) OVER(PARTITION BY title)
+      THEN 'Underpaid'
+  END AS status
+FROM employee_pay)
+SELECT
+  employee_id,
+  salary,
+  status
+FROM average_title_salary
+WHERE status IS NOT NULL
+```
+
+#### ... _(DataLemur)_
+...
+
+``` sql
+...
+```
+
+#### ... _(DataLemur)_
+...
+
+``` sql
+...
+```
+
 #### ... _(DataLemur)_
 ...
 
