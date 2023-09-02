@@ -823,11 +823,17 @@ SELECT
   (SELECT avg_revenue FROM segment_avg_revenue WHERE segment = 'Enterprise') AS enterprise_avg_revenue
 ```
 
-#### ... _(DataLemur)_
-...
+#### Repeat Purchases on Multiple Days _(DataLemur)_
+Assume you are given the table below containing information on user purchases. Write a query to obtain the number of users who purchased the same product on two or more different days. Output the number of unique users.
 
 ``` sql
-...
+SELECT COUNT(user_id) AS repeat_purchasers
+FROM (
+  SELECT
+    user_id
+  FROM purchases
+  GROUP BY user_id
+  HAVING COUNT(DISTINCT purchase_date::DATE) > 1) t
 ```
 
 #### ... _(DataLemur)_
