@@ -862,11 +862,34 @@ FROM average_title_salary
 WHERE status IS NOT NULL
 ```
 
-#### ... _(DataLemur)_
-...
+#### Marketing Touch Streak _(DataLemur)_
+As a Data Analyst on Snowflake's Marketing Analytics team, your objective is to analyze customer relationship management (CRM) data and identify contacts that satisfy two conditions:
+* Contacts who had a marketing touch for three or more consecutive weeks.
+* Contacts who had at least one marketing touch of the type 'trial_request'.
+
+Marketing touches, also known as touch points, represent the interactions or points of contact between a brand and its customers.
+
+Your goal is to generate a list of email addresses for these contacts.
 
 ``` sql
-...
+WITH weekly_stats AS (
+  SELECT
+    *,
+    DATE_TRUNC('week', event_date) AS event_week,
+    LAG(DATE_TRUNC('week', event_date)) OVER(PARTITION BY contact_id ORDER BY event_date) AS lag_event_week,
+    LEAD(DATE_TRUNC('week', event_date)) OVER(PARTITION BY contact_id ORDER BY event_date) AS lead_event_week
+  FROM marketing_touches
+  JOIN crm_contacts USING(contact_id)
+  WHERE
+    contact_id IN (SELECT contact_id FROM marketing_touches 
+      WHERE event_type = 'trial_request')
+)
+SELECT
+  DISTINCT email
+FROM weekly_stats
+WHERE
+  lag_event_week = event_week - INTERVAL '1 week'
+  AND lead_event_week = event_week + INTERVAL '1 week'
 ```
 
 #### ... _(DataLemur)_
