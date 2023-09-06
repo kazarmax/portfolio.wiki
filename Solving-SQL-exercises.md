@@ -892,11 +892,30 @@ WHERE
   AND lead_event_week = event_week + INTERVAL '1 week'
 ```
 
-#### ... _(DataLemur)_
-...
+#### Consecutive Filing Years _(DataLemur)_
+Intuit, a company known for its tax filing products like TurboTax and QuickBooks, offers multiple versions of these products.
+
+Write a query that identifies the user IDs of individuals who have filed their taxes using any version of TurboTax for three or more consecutive years. Each user is allowed to file taxes once a year using a specific product. Display the output in the ascending order of user IDs.
 
 ``` sql
-...
+WITH annual_stats AS (
+  SELECT
+    user_id,
+    filing_date,
+    SPLIT_PART(product, ' ', 1) AS product_name,
+    EXTRACT(year FROM filing_date) AS filing_year,
+    LAG(EXTRACT(year FROM filing_date)) OVER(PARTITION BY user_id ORDER BY filing_date) AS lag_filing_year,
+    LEAD(EXTRACT(year FROM filing_date)) OVER(PARTITION BY user_id ORDER BY filing_date) AS lead_filing_year
+  FROM filed_taxes
+  WHERE SPLIT_PART(product, ' ', 1) = 'TurboTax'
+)
+SELECT 
+  DISTINCT user_id
+FROM annual_stats
+WHERE
+  lag_filing_year = filing_year - 1
+  AND lead_filing_year = filing_year + 1
+
 ```
 
 #### ... _(DataLemur)_
