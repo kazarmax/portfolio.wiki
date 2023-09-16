@@ -952,11 +952,26 @@ SELECT ROUND(AVG(total_vacant_days)) AS avg_vacant_days
 FROM vacant_days_cte
 ```
 
-#### ... _(DataLemur)_
-...
+#### Same Week Purchases _(DataLemur)_
+You are given the two tables containing information on Etsy’s user signups and purchases. Write a query to obtain the percentage of users who signed up and made a purchase within 7 days of signing up. The result should be rounded to the nearest 2 decimal places.
+
+Assumptions:
+* Signups who didn't buy any products yet should also count as part of the percentage of users who signed up and made a purchase within 7 days of signing up
+* If the signup date is on 06/21/2022 and the purchase date on 06/26/2022, then the user makes up part of the percentage of users who signed up and purchased within the 7 days of signing up.
 
 ``` sql
-...
+SELECT
+  ROUND(
+    100.0 * COUNT(DISTINCT up.user_id) 
+          / COUNT(DISTINCT s.user_id)
+  , 2) AS single_purchase_pct
+FROM
+  signups AS s
+LEFT JOIN user_purchases AS up USING(user_id)
+WHERE
+  purchase_date IS NULL
+  OR 
+  purchase_date BETWEEN signup_date AND signup_date + INTERVAL '7 days'
 ```
 
 #### ... _(DataLemur)_
