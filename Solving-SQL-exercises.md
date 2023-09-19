@@ -974,11 +974,32 @@ WHERE
   purchase_date BETWEEN signup_date AND signup_date + INTERVAL '7 days'
 ```
 
-#### ... _(DataLemur)_
-...
+#### Follow-Up Airpod Percentage _(DataLemur)_
+The Apple retention team needs your help to investigate buying patterns. Write a query to determine the percentage of buyers who bought AirPods directly after they bought iPhones. Round your answer to a percentage (i.e. 20 for 20%, 50 for 50) with no decimals.
+
+Clarifications:
+* The users were interested in buying iPhones and then AirPods, with *no intermediate purchases* in between.
+* Users who buy iPhones and AirPods at the same time, with the iPhone logged first, can still be counted.
 
 ``` sql
-...
+WITH lead_products AS (
+  SELECT
+    customer_id,
+    product_name,
+    LEAD(product_name) OVER(PARTITION BY customer_id ORDER BY transaction_id) AS next_product
+  FROM transactions
+)
+SELECT 
+  ROUND(
+    100.0 *
+    COUNT(DISTINCT customer_id)
+    /
+    (SELECT COUNT(DISTINCT customer_id) FROM transactions)
+  ) AS follow_up_percentage
+FROM lead_products
+WHERE
+  product_name = 'iPhone'
+  AND next_product = 'AirPods'
 ```
 
 #### ... _(DataLemur)_
