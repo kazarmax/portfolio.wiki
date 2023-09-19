@@ -19,7 +19,7 @@ Besides bringing transparency, I wanted to answer the following questions:
 <img width="750" alt="image" src="https://github.com/kazarmax/portfolio/assets/3416261/4af78e41-81a1-4454-b69f-8cb49be415c4">
 
 #### Components:
-* **Telegram bot** - I implemented Telegram bot for a convenient way to collect weight measures in a few clicks
+* **Telegram bot** - I implemented Telegram bot for a convenient way to collect weight measures and store them to Google Sheets in a few clicks
 * **Google Cloud Platform (GCP)** - used to host [Python code](https://github.com/kazarmax/weight_loss_monitor/blob/main/wlmonitor-tgbot.py) for the Telegram bot and enabling Google Sheet API
 * **Compute Engine** - component of the GCP I used to create virtual machine for hosting and running [Python code](https://github.com/kazarmax/weight_loss_monitor/blob/main/wlmonitor-tgbot.py) for the Telegram bot
 * **Python code** - I wrote [Python script](https://github.com/kazarmax/weight_loss_monitor/blob/main/wlmonitor-tgbot.py) to power the Telegram bot and connect it with Google Sheets.
