@@ -14,15 +14,23 @@ Besides bringing transparency, I wanted to answer the following questions:
 * Are there weekdays at risk when I gain weight instead of burning? If so, what they are?
 * Is there an opportunity to finish earlier?
 
-![Dashboard](https://github.com/kazarmax/portfolio/blob/main/Images/personal_weight_loss_monitor.jpg)
+### Project solution architecture
+
+<img width="750" alt="image" src="https://github.com/kazarmax/portfolio/assets/3416261/4af78e41-81a1-4454-b69f-8cb49be415c4">
+
+#### Components:
+* **Telegram bot** - used to collect weight measures
+* **Google Cloud Platform (GCP)** - used to host [Python code](https://github.com/kazarmax/weight_loss_monitor/blob/main/wlmonitor-tgbot.py) for the Telegram bot and enabling Google Sheet API
+* **Compute Engine** - component of the GCP used to create virtual machine for hosting and running [Python code](https://github.com/kazarmax/weight_loss_monitor/blob/main/wlmonitor-tgbot.py) for the Telegram bot
+* **Google Sheets API** - RESTful interface inside GCP used to read and append collected weight measures to Google Sheets
+* **Google Sheets** - spreadsheet application used to store weight measures data
+* **Tableau Public** - BI tool used to create dashboard and make it publicly available
 
 ### Dashboard public URL
 [Link to the dashboard in Tableau Public](https://public.tableau.com/app/profile/kazarmax/viz/PersonalWeightLossMonitor/Dashboard)
 
-### Data source
-Every day I measure my weight and fill in the Google Sheets, which I use as a data source for the dashboard.
+<img width="850" alt="image" src="https://github.com/kazarmax/portfolio/blob/main/Images/personal_weight_loss_monitor.jpg">
 
-<img width="359" alt="image" src="https://github.com/kazarmax/portfolio/assets/3416261/c3f8662c-841f-40e0-afe0-917352038666">
 
 ### Dashboard structure
 The following blocks are used in the dashboard:
