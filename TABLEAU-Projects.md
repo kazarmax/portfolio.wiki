@@ -22,7 +22,7 @@ Besides bringing transparency, I wanted to answer the following questions:
 * **Telegram bot** - I implemented Telegram bot for a convenient way to collect weight measures and store them to Google Sheets in a few clicks
 * **Google Cloud Platform (GCP)** - used to host [Python code](https://github.com/kazarmax/weight_loss_monitor/blob/main/wlmonitor-tgbot.py) for the Telegram bot and enabling Google Sheet API
 * **Compute Engine** - component of the GCP I used to create virtual machine for hosting and running [Python code](https://github.com/kazarmax/weight_loss_monitor/blob/main/wlmonitor-tgbot.py) for the Telegram bot
-* **Python code** - I wrote [Python script](https://github.com/kazarmax/weight_loss_monitor/blob/main/wlmonitor-tgbot.py) to power the Telegram bot and connect it with Google Sheets.
+* **Python code** - I wrote [Python script](https://github.com/kazarmax/weight_loss_monitor/blob/main/wlmonitor-tgbot.py) to power the Telegram bot and connect it with Google Sheets
 * **Google Sheets API** - RESTful interface inside GCP used to read and append collected weight measures to Google Sheets
 * **Google Sheets** - spreadsheet application used to store weight measures data
 * **Tableau Public** - BI tool used to create dashboard and make it publicly available
