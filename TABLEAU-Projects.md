@@ -27,6 +27,11 @@ Besides bringing transparency, I wanted to answer the following questions:
 * **Google Sheets** - spreadsheet application used to store weight measures data
 * **Tableau Public** - BI tool used to create dashboard and make it publicly available
 
+### Telegram bot
+
+<img width="300" alt="image" src="https://github.com/kazarmax/portfolio/assets/3416261/0c71f66c-d04f-4f1c-b827-63e8ba80dcdf">
+
+
 ### Dashboard public URL
 [Link to the dashboard in Tableau Public](https://public.tableau.com/app/profile/kazarmax/viz/PersonalWeightLossMonitor/Dashboard)
 
