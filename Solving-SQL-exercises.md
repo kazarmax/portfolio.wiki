@@ -1002,6 +1002,55 @@ WHERE
   AND next_product = 'AirPods'
 ```
 
+#### User Concurrent Sessions _(DataLemur)_
+Assume you're given a table containing information about user sessions, including the start and end times of each session. Write a query to retrieve the user session(s) that occur concurrently with the other user sessions.
+
+Output the session ID and the number of concurrent user sessions, sorted in descending order.
+
+Assumptions:
+* Concurrent sessions are defined as sessions that overlap with each other. For instance, if session 1 starts before session 2, session 2's start time should fall either before or after session 1's end time.
+* Sessions with identical start and end times should not be considered concurrent sessions.
+
+``` sql
+SELECT
+  s1.session_id AS session_id,
+  COUNT(s2.session_id) AS concurrent_sessions
+FROM sessions s1
+JOIN sessions s2
+  ON s1.session_id <> s2.session_id
+  AND 
+    (
+      (s2.start_time < s1.start_time AND s2.end_time > s1.start_time)
+      OR
+      (s2.start_time > s1.start_time AND s2.end_time < s1.end_time)
+      OR
+      (s2.start_time < s1.end_time AND s2.end_time > s1.end_time)
+    )
+GROUP BY s1.session_id
+ORDER BY concurrent_sessions DESC
+```
+
+#### ... _(DataLemur)_
+...
+
+``` sql
+...
+```
+
+#### ... _(DataLemur)_
+...
+
+``` sql
+...
+```
+
+#### ... _(DataLemur)_
+...
+
+``` sql
+...
+```
+
 #### ... _(DataLemur)_
 ...
 
