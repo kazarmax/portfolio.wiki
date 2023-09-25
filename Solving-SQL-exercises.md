@@ -1030,11 +1030,29 @@ GROUP BY s1.session_id
 ORDER BY concurrent_sessions DESC
 ```
 
-#### ... _(DataLemur)_
-...
+#### Monthly Merchant Balance _(DataLemur)_
+Say you have access to all the transactions for a given merchant account. Write a query to print the cumulative balance of the merchant account at the end of each day, with the total balance reset back to zero at the end of the month. Output the transaction date and cumulative balance.
 
 ``` sql
-...
+WITH balance_cte AS (
+  SELECT
+    DATE_TRUNC('month', transaction_date) AS month,
+    DATE_TRUNC('day', transaction_date) AS day,
+    SUM(
+      CASE 
+        WHEN type = 'deposit' THEN amount
+        WHEN type = 'withdrawal' THEN -amount
+      END) AS balance
+  FROM transactions
+  GROUP BY
+    DATE_TRUNC('month', transaction_date),
+    DATE_TRUNC('day', transaction_date)
+)
+SELECT
+  day,
+  SUM(balance) OVER(PARTITION BY month ORDER BY day) AS c
+FROM balance_cte
+ORDER BY day
 ```
 
 #### ... _(DataLemur)_
