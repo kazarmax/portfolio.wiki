@@ -1055,11 +1055,34 @@ FROM balance_cte
 ORDER BY day
 ```
 
-#### ... _(DataLemur)_
-...
+#### Bad Delivery Rate _(DataLemur)_
+The Growth Team at DoorDash wants to ensure that new users, who make orders within their first 14 days on the platform, have a positive experience. However, they have noticed several issues with deliveries that result in a bad experience.
+
+These issues include:
+* Orders being completed incorrectly, with missing items or wrong orders.
+* Orders not being received due to incorrect addresses or drop-off spots.
+* Orders being delivered late, with the actual delivery time being 30 minutes later than the order placement time. Note that the `estimated_delivery_timestamp` is automatically set to 30 minutes after the `order_timestamp`.
+
+Write a query that calculates the bad experience rate for new users who signed up in June 2022 during their first 14 days on the platform. The output should include the percentage of bad experiences, rounded to 2 decimal places.
 
 ``` sql
-...
+SELECT
+  ROUND( 100.0 *
+    COUNT(
+      CASE 
+        WHEN status IN ('completed incorrectly', 'never received')
+          OR actual_delivery_timestamp > estimated_delivery_timestamp
+        THEN order_id ELSE NULL END) 
+      /
+    COUNT(order_id),
+  2) AS bad_experience_pct
+FROM
+  orders o  
+JOIN customers c USING(customer_id)
+JOIN trips t USING(trip_id)
+WHERE
+  DATE_TRUNC('month', signup_timestamp) = '06/01/2022'
+  AND order_timestamp <= signup_timestamp + INTERVAL '14 days'
 ```
 
 #### ... _(DataLemur)_
