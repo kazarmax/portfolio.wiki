@@ -1085,11 +1085,43 @@ WHERE
   AND order_timestamp <= signup_timestamp + INTERVAL '14 days'
 ```
 
-#### ... _(DataLemur)_
-...
+#### Page Recommendation _(DataLemur)_
+Write a query to recommend a page to a user. A recommendation is based on a page liked by user friends. Assume you have two tables: a two-column table of users and their friends, and a two-column table of users and the pages they liked.
+
+Assumptions:
+* Only recommend the top page to the user, and do not recommend pages that were already liked by the user.
+* Top page is defined as the page with the highest number of followers.
+
+Output the user id and page recommended. Order the result in ascending order by user id.
 
 ``` sql
-...
+with friends as (
+  select
+    user_id, friend_id
+  from friendship
+  union 
+  select
+    friend_id, user_id
+  from friendship
+),
+recommendations as (
+  select 
+    f.user_id,
+    p.page_id as friend_page,
+    COUNT(p.page_id) as friend_page_likes,
+    RANK() over(PARTITION BY f.user_id order by COUNT(p.page_id) desc) AS rank
+  from 
+    friends f
+  join page_following p on f.friend_id = p.user_id
+  where p.page_id not in (select page_id from page_following pf where pf.user_id = f.user_id)
+  group by f.user_id, p.page_id
+)
+select 
+  user_id,
+  friend_page as page_recommended
+from recommendations
+where rank = 1
+order by user_id
 ```
 
 #### ... _(DataLemur)_
