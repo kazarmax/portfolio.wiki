@@ -1124,6 +1124,53 @@ where rank = 1
 order by user_id
 ```
 
+#### Reactivated Users  _(DataLemur)_
+Imagine you're provided with a table containing information about user logins on Facebook in 2022. Write a query that determines the number of reactivated users for a given month. Reactivated users are those who were inactive the previous month but logged in during the current month.
+
+Output the month in numerical format along with the count of reactivated users.
+
+Here's some important assumptions to consider:
+* The `user_logins` table only contains data for the year 2022 and there are no missing dates within that period.
+* For instance, if a user whose first login date is on 3 March 2022, we assume that they had previously logged in during the year 2021. Although the data for their previous logins is not present in the `user_logins` table, we consider these users as reactivated users.
+
+``` sql
+SELECT
+  EXTRACT(MONTH FROM login_date) AS mth,
+  COUNT(DISTINCT user_id)
+FROM user_logins ul1
+WHERE NOT EXISTS
+  (
+   SELECT 1
+   FROM user_logins ul2
+   WHERE ul2.user_id = ul1.user_id
+   AND EXTRACT(MONTH FROM ul1.login_date)
+    = EXTRACT(MONTH FROM ul2.login_date + INTERVAL '1 month')
+  )
+GROUP BY EXTRACT(MONTH FROM login_date)
+ORDER BY mth
+```
+
+#### ... _(DataLemur)_
+...
+
+``` sql
+...
+```
+
+#### ... _(DataLemur)_
+...
+
+``` sql
+...
+```
+
+#### ... _(DataLemur)_
+...
+
+``` sql
+...
+```
+
 #### ... _(DataLemur)_
 ...
 
