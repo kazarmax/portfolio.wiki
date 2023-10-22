@@ -1,6 +1,13 @@
 ## Project goal
 Upload Superstore dataset source files to Snowflake and use dbt Core to transform and organize the data into the star schema dimensional model.
 
+**Tools used**
+
+* Snowflake
+* dbt Core
+* git
+* VS Code (IDE)
+
 
 **Data lineage**
 
@@ -96,9 +103,130 @@ In case the previous steps were made correctly and the `profiles.yml` file was f
 <img width="300" alt="image" src="https://github.com/kazarmax/portfolio/assets/3416261/90e47775-7ca0-472a-bea4-c525d636d910">
 
 
+### Loading raw data into Snowflake 
 
+Below are the steps to load three Superstore data source files to Snowflake: supestore_orders.csv, supestore_people.csv, supestore_returns.csv
 
+In Snowflake, create a new SQL worksheet and run the following commands:
 
+create a new virtual warehouse
+
+``` sql
+create warehouse wh_superstore;
+```
+
+create a database for raw data
+
+``` sql
+create database raw;
+```
+
+create a database for dbt models
+
+``` sql
+create database analytics;
+```
+
+create schema for the `raw` database
+
+``` sql
+create schema raw.superstore;
+```
+
+Create tables for the raw data
+
+`orders` table (will store data from the `supestore_orders.csv` source file)
+
+``` sql
+CREATE TABLE raw.superstore.orders(
+   row_id        INTEGER  NOT NULL PRIMARY KEY 
+  ,order_id      VARCHAR(14) NOT NULL
+  ,order_date    DATE  NOT NULL
+  ,ship_date     DATE  NOT NULL
+  ,ship_mode     VARCHAR(14) NOT NULL
+  ,customer_id   VARCHAR(8) NOT NULL
+  ,customer_name VARCHAR(22) NOT NULL
+  ,segment       VARCHAR(11) NOT NULL
+  ,country       VARCHAR(13) NOT NULL
+  ,city          VARCHAR(17) NOT NULL
+  ,state         VARCHAR(20) NOT NULL
+  ,postal_code   VARCHAR(50)
+  ,region        VARCHAR(7) NOT NULL
+  ,product_id    VARCHAR(15) NOT NULL
+  ,category      VARCHAR(15) NOT NULL
+  ,subcategory   VARCHAR(11) NOT NULL
+  ,product_name  VARCHAR(127) NOT NULL
+  ,sales         NUMERIC(9,4) NOT NULL
+  ,quantity      INTEGER  NOT NULL
+  ,discount      NUMERIC(4,2) NOT NULL
+  ,profit        NUMERIC(21,16) NOT NULL
+);
+```
+
+`sales_managers` table (will store data from the `supestore_people.csv` source file)
+
+``` sql
+CREATE TABLE raw.superstore.sales_managers(
+   person VARCHAR(17) NOT NULL PRIMARY KEY
+  ,region VARCHAR(7) NOT NULL
+);
+```
+
+`returned_orders` table (will store data from the `supestore_returns.csv` source file)
+
+``` sql
+CREATE TABLE raw.superstore.returned_orders(
+   returned   Boolean NOT NULL
+  ,order_id   VARCHAR(14) NOT NULL
+);
+```
+
+Create internal stage in Snowflake to store source data files by running the following SQL commands:
+
+``` sql
+USE DATABASE raw;
+USE SCHEMA superstore;
+CREATE STAGE file_stage;
+```
+
+Load the .csv source files to the stage in the Snowflake interface
+
+<img width="800" alt="image" src="https://github.com/kazarmax/portfolio/assets/3416261/821b41ad-1fb8-4b23-a4fd-65ddb9f38014">
+
+Fill in the created tables with data from the uploaded .csv source files
+
+``` sql
+-- Loading data into the 'orders' table 
+copy into raw.superstore.orders
+from @file_stage/supestore_orders.csv
+file_format = (
+    type = 'CSV'
+    field_delimiter = '|'
+    skip_header = 1
+    ); 
+```
+
+``` sql
+-- Loading data into the 'sales_managers' table
+copy into raw.superstore.sales_managers
+from @file_stage/supestore_people.csv
+file_format = (
+    type = 'CSV'
+    field_delimiter = '|'
+    skip_header = 1
+    ); 
+```
+
+``` sql
+-- Loading data into the 'returned_orders' table
+copy into raw.superstore.returned_orders
+from @file_stage/supestore_returns.csv
+file_format = (
+    type = 'CSV'
+    field_delimiter = '|'
+    skip_header = 1
+    );
+```
 
 
 
