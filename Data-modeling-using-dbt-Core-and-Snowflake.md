@@ -71,39 +71,9 @@ git branch -M main
 git push -u origin main
 ```
 
-### Configuring connection to Snowflake
+### Loading raw data into Snowflake 
 
 First, I created an account at https://www.snowflake.com/ and signed in.
-
-Fill in the `profiles.yml` file in the `~/.dbt/` directory using the Snowflake account settings
-
-``` yml
-dbt_superstore_project:
-  outputs:
-    dev:
-      account: nb11111.ca-central-1.aws
-      database: analytics
-      password: my_password
-      role: dev role
-      schema: dbt_superstore_mkazartsev
-      threads: 1
-      type: snowflake
-      user: snowflake_user
-      warehouse: wh_superstore
-  target: dev
-```
-
-Check connection. In the dbt project directory, in terminal, run
-
-```
-dbt debug
-```
-In case the previous steps were made correctly and the `profiles.yml` file was filled in properly, it shows `Connection test: OK connection ok`
-
-<img width="300" alt="image" src="https://github.com/kazarmax/portfolio/assets/3416261/90e47775-7ca0-472a-bea4-c525d636d910">
-
-
-### Loading raw data into Snowflake 
 
 Below are the steps to load three Superstore data source files to Snowflake: supestore_orders.csv, supestore_people.csv, supestore_returns.csv
 
@@ -228,6 +198,34 @@ file_format = (
     );
 ```
 
+### Configuring connection to Snowflake
+
+Fill in the `profiles.yml` file in the `~/.dbt/` directory using the Snowflake account settings
+
+``` yml
+dbt_superstore_project:
+  outputs:
+    dev:
+      account: nb11111.ca-central-1.aws
+      database: analytics
+      password: my_password
+      role: dev role
+      schema: dbt_superstore_mkazartsev
+      threads: 1
+      type: snowflake
+      user: snowflake_user
+      warehouse: wh_superstore
+  target: dev
+```
+
+Check connection. In the dbt project directory, in terminal, run
+
+```
+dbt debug
+```
+In case the previous steps were made correctly and the `profiles.yml` file was filled in properly, it shows `Connection test: OK connection ok`
+
+<img width="300" alt="image" src="https://github.com/kazarmax/portfolio/assets/3416261/90e47775-7ca0-472a-bea4-c525d636d910">
 
 
 
