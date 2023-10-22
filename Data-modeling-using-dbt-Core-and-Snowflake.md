@@ -70,7 +70,7 @@ First, I created an account at https://www.snowflake.com/ and signed in.
 
 Fill in the `profiles.yml` file in the `~/.dbt/` directory using the Snowflake account settings
 
-```
+``` yml
 dbt_superstore_project:
   outputs:
     dev:
