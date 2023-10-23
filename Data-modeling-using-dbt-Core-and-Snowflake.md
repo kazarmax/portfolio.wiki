@@ -19,7 +19,13 @@ _Generated in VS Code_
 ## Project phases
 
 The project comprises the following phases:
-1. [test](https://test)
+* Installing and configuring dbt Core and environment on laptop
+* Loading raw data into Snowflake 
+* Configuring connection to Snowflake
+* Creating models in dbt
+  * Declaring the sources
+  * Creating staging models
+  * Creating dimensional models
 
 
 ### Installing and configuring dbt Core and environment on laptop
