@@ -368,5 +368,214 @@ In case everything was done correctly in the previous steps, you should see the 
 <img width="800" alt="image" src="https://github.com/kazarmax/portfolio/assets/3416261/8e06c80d-5595-480f-b311-165b5bbd614b">
 
 
+#### Creating dimensional models
+
+Based on the created staging models, create dimensional models in the `models/marts/core/` dbt project directory
+
+`dim_customers`
+
+``` sql
+-- models\marts\core\dim_customers.sql
+with customers as (
+    select
+        distinct customer_id
+        ,customer_name
+    from {{ ref('stg_orders') }}
+)
+select
+    100 + ROW_NUMBER() OVER(order by null) as id
+    ,*
+from customers 
+```
+
+`dim_products`
+
+``` sql
+-- models\marts\core\dim_products.sql
+with products as (
+    select
+         distinct product_id
+        ,product_name
+        ,product_category
+        ,product_subcategory
+        ,segment
+
+    from {{ ref('stg_orders') }}
+)
+select
+    100 + ROW_NUMBER() OVER(order by null) as id
+    ,*
+from products
+```
+
+`dim_shipping`
+
+``` sql
+-- models\marts\core\dim_shipping.sql
+with shipping as (
+    select
+        distinct ship_mode
+    from {{ ref('stg_orders') }}
+)
+select
+    100 + ROW_NUMBER() OVER(order by null) as id
+    ,*
+from shipping
+```
+
+`dim_regions`
+
+``` sql
+-- models\marts\core\dim_regions.sql
+with regions as (
+    select
+        distinct region as region_name
+    from {{ ref('stg_sales_managers') }}
+)
+select
+    100 + ROW_NUMBER() OVER(order by null) as region_id
+    ,*
+from regions
+```
+
+`dim_regional_managers`
+
+``` sql
+-- models\marts\core\dim_regional_managers.sql
+with regional_managers as (
+    select
+         manager_name
+        ,r.region_id as region_id
+
+    FROM {{ ref('stg_sales_managers') }} sm 
+    JOIN {{ ref('dim_regions') }} r ON sm.region = r.region_name
+)
+
+select
+    1000 + ROW_NUMBER() OVER(order by null) as id
+    ,*
+from regional_managers 
+```
+
+`dim_geo`
+
+``` sql
+-- models\marts\core\dim_geo.sql
+with geo as (
+    select
+         distinct country
+         ,city
+         ,state
+         ,r.region_id
+         ,postal_code
+
+    from {{ ref('stg_orders') }} as o
+    join {{ ref('dim_regions') }} r ON o.region = r.region_name
+)
+select 
+	10 + ROW_NUMBER() over(order by null) as id
+	,*
+from geo
+```
+
+`dim_calendar`
+
+``` sql
+-- models\marts\core\dim_calendar.sql
+with recursive date_cte as (
+    select dateadd(day, 0, '2000-01-01') as date
+    union all
+    select dateadd(day, 1, date)
+    from date_cte
+    where date <= '2030-01-01'
+)
+
+select
+    date::date as date,
+    to_char(date, 'yyyymmdd')::int as date_id,
+    extract(year from date)::int as year,
+    extract(quarter from date)::int as quarter,
+    extract(month from date)::int as month,
+    extract(week from date)::int as week,
+    dayofweekiso(date)::int as dow,
+    dayname(date) as week_day
+from date_cte
+```
+
+Create two fact models: `fct_sales` and `fct_returns`
+
+`fct_sales`
+
+``` sql
+-- models\marts\core\fct_sales.sql
+with sales as (
+    select
+         order_id
+        ,to_char(order_date, 'yyyymmdd')::int AS order_date_id
+        ,to_char(ship_date, 'yyyymmdd')::int AS ship_date_id
+        ,sales
+        ,profit
+        ,quantity
+        ,discount
+        ,products.id as dim_products_id
+        ,customers.id as dim_customers_id
+        ,shipping.id as dim_shipping_id
+        ,geo.id as dim_geo_id
+
+    from {{ ref('stg_orders') }} as orders
+
+    join {{ ref('dim_products') }} as products on 
+        products.product_id = orders.product_id
+        and products.product_name = orders.product_name
+        and products.product_category = orders.product_category
+        and products.product_subcategory = orders.product_subcategory
+        and products.segment = orders.segment
+
+    join {{ ref('dim_customers') }} as customers on 
+        customers.customer_id = orders.customer_id
+
+    join {{ ref('dim_shipping') }} as shipping on
+        shipping.ship_mode = orders.ship_mode
+    
+    join {{ ref('dim_geo') }} as geo on
+        geo.country = orders.country
+        and geo.city = orders.city
+        and geo.state = orders.state 
+        and geo.postal_code = orders.postal_code
+)
+
+SELECT
+	100 + ROW_NUMBER() over(order by null) AS id
+    , *
+from sales
+```
+
+`fct_returns`
+
+``` sql
+-- models\marts\core\fct_returns.sql
+with returned_orders as (
+    select
+        distinct order_id
+
+    from {{ ref('stg_returned_orders') }}
+)
+select
+    100 + ROW_NUMBER() OVER(order by null) as id
+    ,*
+from returned_orders
+```
+
+Run the `dbt build` command in the dbt project directory to build the created models and run tests for them.
+In case everything was done correctly in the previous steps, you should see the `Completed successfully` message as a result of the command, created views in Snowflake for the staging models, and created tables for the dimensional models.
+
+<img width="800" alt="image" src="https://github.com/kazarmax/portfolio/assets/3416261/8db7a34e-27f2-43d1-83e8-a08debad5fba">
 
 
+### Conclusion
+
+dbt is a powerful data transformation tool. In this project, I showcased how to install, configure and use dbt to clean, test, and transform data from raw level to ready for analysis.
+
+Link the project repository on Github - https://github.com/kazarmax/dbt_superstore_project
+
+<img width="800" alt="image" src="https://github.com/kazarmax/portfolio/assets/3416261/74a2e26e-ecbc-4f9e-ad49-9b0f1c3e8d77">
