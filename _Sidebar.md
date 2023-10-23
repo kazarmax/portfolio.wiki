@@ -1,5 +1,6 @@
 # Portfolio Projects
 ## [Data Engineering](https://github.com/kazarmax/portfolio/wiki/DATA-ENGINEERING)
+* [Data modeling using dbt Core and Snowflake](https://github.com/kazarmax/portfolio/wiki/Data-modeling-using-dbt-Core-and-Snowflake)
 * [Amazon Redshift DW + Tableau Server Linux in MS Azure](https://github.com/kazarmax/portfolio/wiki/Deployment-scenario:-Amazon-Redshift-DW-and-Tableau-Server-Linux-in-MS-Azure)
 ## [SQL](https://github.com/kazarmax/portfolio/wiki/SQL-Projects)
 * [Data Cleaning Using SQL](https://github.com/kazarmax/portfolio/wiki/Data-Cleaning-Using-SQL)
